@@ -1,0 +1,55 @@
+# CLAUDE.md
+
+Lensfile(iOS アプリ)の紹介サイト。`https://lensfile.hasethblog.com`(GitHub Pages)。
+
+## 構成
+
+Vite + React 19 + TypeScript。ビルド時に全ページを HTML に書き出し(プリレンダー)、ブラウザでは動き(画面送り・ヘルプの読み込みと検索)だけを付ける。サーバはない。
+
+```
+src/
+  site.ts            URL・App Store の ID・ヘルプ API の場所(値はここだけで持つ)
+  routes.ts          全ページ(パス・言語・種類)。ビルドはここにあるものだけを書き出す
+  head.ts            ページごとの <head>(タイトル・説明・canonical・hreflang・OGP)
+  App.tsx            ページの種類 → 部品
+  main.tsx           ブラウザの入口(書き出した HTML に hydrate、dev では描く)
+  entry-server.tsx   ビルド時の入口(scripts/prerender.js から呼ぶ)
+  style.css          見た目はすべてここ(素の CSS。クラス名で部品と結ぶ)
+  i18n/              文言。ja.ts・en.ts(型は types.ts の Dict)。部品は useDict() で受け取る
+  components/        どのページにも出るもの(上の帯・一番下・App Store のバッジ・アイコン)
+  features/landing/  トップ(紹介)。LandingPage.tsx が欄の順番を決める
+  features/help/     ヘルプ。haseth-api の公開 API を読む(api.ts)、本文の Markdown(markdown.ts)、検索(search.ts)
+public/              そのまま出すもの(CNAME・アイコン・画面の写真・App Store のバッジ)
+scripts/prerender.js routes.ts の全ページを dist/{path}index.html に書き出す
+```
+
+## 直すとき
+
+- **文言**は `src/i18n/ja.ts` と `en.ts` の両方を直す(型が同じなので、片方だけだと型チェックで落ちる)。部品に文言を直接書かない
+- **見た目**は `src/style.css`。部品の class 名を変えたら CSS も合わせる
+- **ページを足す**: `routes.ts` に足し、`App.tsx` の `PAGES` と `i18n/types.ts` の `meta` を足す
+- **画面の写真**は `public/assets/screens/{name}.webp`(iPhone の画面そのまま 1179×2556 を 720 幅に)。名前は `i18n/types.ts` の `ScreenName`
+- **App Store のバッジ**は Apple の配布物そのまま(`public/assets/app-store-{ja,en}.svg`)。色や形を変えない
+- プライバシーポリシーとお問い合わせはこのサイトに置かず、it.hasethblog.com へリンクする(本文は CMS の固定ページ)
+- ヘルプの記事は haseth-api で持ち、CMS「アプリのヘルプ」か MCP(`*_app_help_*`)で直す。サイトのコードは変えない
+  - 公開 API: `GET https://api.hasethblog.com/api/public/app-help/lensfile?lang_code=ja|en`
+  - 記事へのリンクは `/help/#{カテゴリ}--{記事}`
+  - localhost・LAN の IP で開くと、同じホストの :8091(ローカルの haseth-api)を読む
+
+## コマンド
+
+```bash
+npm run dev        # 開発サーバ(:8766)。<head> は最低限
+npm run build      # 型チェック → ビルド → プリレンダー(dist/)
+npm run preview    # dist/ を :8766 で出す(本番と同じ HTML を確かめる)
+npm run lint
+npm test           # vitest(Markdown・検索・ページと <head>)
+```
+
+変更のあとは `npm run lint && npm test && npm run build` を通す。
+
+## 公開
+
+- `main` に入ると GitHub Actions(`.github/workflows/deploy.yml`)がビルドして Pages に出す。PR ではビルドとテストだけ
+- `.github/workflows/` を含む push は SSH(`git@github.com:hasecom/lensfile-site.git`)で行う(HTTPS のトークンに workflow 権限がない)
+- 作業は `main` からブランチを切って PR を出す

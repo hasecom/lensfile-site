@@ -1,0 +1,30 @@
+/** サイト全体で使う値。URL や ID はここだけで持つ */
+
+export type Lang = 'ja' | 'en';
+
+export const SITE_URL = 'https://lensfile.hasethblog.com';
+
+const APP_STORE_ID = 'id6837634060';
+
+/** 日本語は日本のストア、英語は国を付けず、見る人の国のストアを開く */
+export const appStoreUrl = (lang: Lang) =>
+	lang === 'ja' ? `https://apps.apple.com/jp/app/${APP_STORE_ID}` : `https://apps.apple.com/app/${APP_STORE_ID}`;
+
+/** プライバシーポリシーとお問い合わせは it.hasethblog.com に置く(本文は CMS の固定ページ) */
+export const privacyUrl = (lang: Lang) => `https://it.hasethblog.com/${lang}/apps/lensfile/privacy`;
+export const contactUrl = (lang: Lang) => `https://it.hasethblog.com/${lang}/contact?topic=lensfile`;
+
+/** このサイトの中のパス */
+export const paths = {
+	home: (lang: Lang) => (lang === 'ja' ? '/' : '/en/'),
+	help: (lang: Lang) => (lang === 'ja' ? '/help/' : '/en/help/'),
+};
+
+/**
+ * ヘルプを読む haseth-api。
+ * 手元(localhost や LAN の IP)で開いたときは、同じホストで動かしているローカルの API(:8091)を読む
+ */
+export const helpApiBase = (hostname: string) => {
+	const local = ['localhost', '127.0.0.1'].includes(hostname) || /^(192\.168|10)\./.test(hostname);
+	return local ? `http://${hostname}:8091` : 'https://api.hasethblog.com';
+};
