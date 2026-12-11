@@ -5,7 +5,7 @@ import { TopBar } from '@/components/TopBar';
 import { Footer } from '@/components/Footer';
 import { contactUrl } from '@/site';
 import { articleAnchor } from './api';
-import { Markdown } from './Markdown';
+import { Markdown } from './MarkdownView';
 import { matches, matchingAnchors } from './search';
 import { useHelp } from './useHelp';
 import type { HelpCategory } from './types';

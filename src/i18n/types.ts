@@ -1,7 +1,10 @@
 import type { IconName } from '@/components/Icon';
 
 /** 画面の写真(public/assets/screens/{name}.webp)。1179×2556 の iPhone の画面そのまま */
-export type ScreenName = 'folders' | 'grid' | 'viewer' | 'text' | 'zip' | 'drive' | 'history' | 'premium';
+export type ScreenName = 'folders' | 'grid' | 'viewer' | 'text' | 'zip' | 'zip-password' | 'unzip-password' | 'drive' | 'history' | 'premium';
+
+/** 比べる表の1マス: true は使える、false は使えない、文字はそのまま出す(「3つまで」など) */
+export type PlanCell = boolean | string;
 
 /** 「できること」の1行。pro はプレミアムの印を後ろに付ける */
 export type SpecItem = string | { text: string; pro: true };
@@ -40,6 +43,27 @@ export type Dict = {
 		lead: string;
 		groups: { icon: IconName; title: string; items: string[] }[];
 	};
+	/**
+	 * 注目の機能。タブで1つずつ見せるので、増やしても欄は長くならない。
+	 * id は URL の #hl-{id} とタブの結び付けに使う(英数字とハイフン)。screens は1〜2枚
+	 */
+	highlights: {
+		title: string;
+		lead: string;
+		items: {
+			id: string;
+			/** タブに出す短い名前 */
+			tab: string;
+			/** プレミアムの機能なら印を付ける */
+			pro?: boolean;
+			screens: { screen: ScreenName; alt: string }[];
+			title: string;
+			body: string;
+			points: string[];
+			/** 小さく添える断り書き */
+			note?: string;
+		}[];
+	};
 	gallery: {
 		title: string;
 		lead: string;
@@ -48,8 +72,12 @@ export type Dict = {
 	plans: {
 		title: string;
 		lead: string;
-		free: { name: string; price: string; items: string[] };
-		premium: { name: string; price: string; note: string; items: string[] };
+		free: { name: string; price: string; tagline: string; items: string[] };
+		premium: { name: string; price: string; note: string; tagline: string; items: string[] };
+		/** 無料とプレミアムを1行ずつ比べる表。yes・no は印の読み上げ */
+		compare: { title: string; yes: string; no: string; rows: { label: string; free: PlanCell; premium: PlanCell }[] };
+		/** 一番下の App Store のバッジに添える一言 */
+		cta: string;
 	};
 	spec: {
 		title: string;
@@ -58,14 +86,6 @@ export type Dict = {
 		leadAfter: string;
 		pro: string;
 		groups: { title: string; items: SpecItem[] }[];
-	};
-	privacy: {
-		title: string;
-		body: string;
-		/** 「詳しくは[プライバシーポリシー]をご覧ください」の前・リンク・後ろ */
-		moreBefore: string;
-		moreLink: string;
-		moreAfter: string;
 	};
 	help: {
 		title: string;
