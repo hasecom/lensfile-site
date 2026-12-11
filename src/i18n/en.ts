@@ -7,7 +7,7 @@ export const en: Dict = {
 	meta: {
 		home: {
 			title: 'Lensfile — See and tidy the folders you pick',
-			description: 'Lensfile is an iPhone app for looking through the folders you choose, and putting them in order — on your device, or across SMB, Google Drive and OneDrive. Nothing is collected.',
+			description: 'Lensfile is an iPhone app for looking through the folders you choose, and putting them in order — on your device, or across SMB, Google Drive and OneDrive.',
 		},
 		help: {
 			title: 'Help — Lensfile',
@@ -33,6 +33,7 @@ export const en: Dict = {
 			{ screen: 'viewer', caption: 'A photo and its details' },
 			{ screen: 'text', caption: 'Text display options' },
 			{ screen: 'zip', caption: 'Making a ZIP' },
+			{ screen: 'zip-password', caption: 'A ZIP with a password' },
 		],
 	},
 	features: {
@@ -42,7 +43,7 @@ export const en: Dict = {
 			{ icon: 'eye', title: 'Looking', items: ['Images, video, PDFs and text, shown in the app', 'Swipe for the next file; video plays by itself', 'Focus mode clears the bars and darkens the backdrop', 'Video opens in the system player, and keeps playing in the background'] },
 			{ icon: 'folderCheck', title: 'Tidying', items: ['Drag a finger to select many at once, as in Photos', 'Move, copy, delete, rename', 'Make a ZIP, or unpack one', 'Pin what you use often to the top of the listing'] },
 			{ icon: 'undo', title: 'Not losing things', items: ["Deleted files go to the app's own trash and can be put back", 'A history of moves and copies, with a retry for whatever failed', 'A name that is already taken is numbered, never overwritten'] },
-			{ icon: 'lock', title: 'Keeping it private', items: ['Face ID or your passcode can lock the app', 'The contents are hidden in the app switcher', 'No analytics, no advertising'] },
+			{ icon: 'lock', title: 'Keeping it private', items: ['Face ID or your passcode can lock the app', 'The contents are hidden in the app switcher'] },
 		],
 	},
 	gallery: {
@@ -56,14 +57,59 @@ export const en: Dict = {
 			{ screen: 'zip', caption: 'Putting the selected files into a ZIP' },
 			{ screen: 'drive', caption: 'Picking files from a Google Drive folder' },
 			{ screen: 'history', caption: 'The history of moves and copies' },
-			{ screen: 'premium', caption: 'Premium is a one-time ¥300 purchase' },
+			{ screen: 'premium', caption: 'Premium is a one-time $6.99 purchase' },
+		],
+	},
+	highlights: {
+		title: 'Highlights',
+		lead: 'A closer look at what Lensfile does, with screens from the app (shown in Japanese).',
+		items: [
+			{
+				id: 'secure-zip',
+				tab: 'Password-protected ZIPs',
+				pro: true,
+				screens: [
+					{ screen: 'zip-password', alt: 'Setting a password on a new ZIP: the password is entered twice, then Create' },
+					{ screen: 'unzip-password', alt: 'Unpacking a password-protected ZIP: enter the password, then Unzip' },
+				],
+				title: 'Password-protected ZIPs, on your iPhone alone',
+				body: 'Put a password on a ZIP before you hand files to someone. And when a password-protected ZIP arrives by email or chat, unpack it there and then — no computer needed.',
+				points: ['The contents are encrypted with AES-256; you type the password twice, so a typo can’t lock you out', 'The password is never stored in the app — only people who know it can open the ZIP', 'An encrypted ZIP asks for its password when you open it, and several ZIPs can be unpacked at once', 'Unpacking happens on your iPhone; your files are not sent anywhere'],
+				note: 'As with any ZIP, file names and the folder layout are not encrypted and can be seen without the password.',
+			},
+			{
+				id: 'text',
+				tab: 'Text',
+				screens: [{ screen: 'text', alt: 'Text display options: wrapping, size, font and colour' }],
+				title: 'Write and fix text where it is',
+				body: 'Create a note or a settings file, or change one where it sits. A file whose characters come out garbled can be read again in the right text encoding.',
+				points: ['Create a file or edit one in place, with undo and redo', 'Re-read in another text encoding when characters come out garbled, and choose the encoding to save in', 'Find and replace, one at a time or all at once', 'Pretty-print and colour JSON and XML, without changing the file'],
+			},
 		],
 	},
 	plans: {
 		title: 'Free to start, one purchase if you need more',
-		lead: 'There is no subscription.',
-		free: { name: 'Free', price: '$0', items: ['Up to three local folders', 'Everything else, apart from the Premium features'] },
-		premium: { name: 'Premium', price: '$6.99', note: 'one-time', items: ['No limit on folders', 'Network folders (Google Drive, OneDrive, Dropbox, SMB)', 'Favourites and shortcuts', 'Make and unpack ZIPs, with a password too'] },
+		lead: 'There is no subscription. Start for free, and if you want to go further, buy Premium once from inside the app.',
+		free: { name: 'Free', price: '$0', tagline: 'Look through and tidy the folders on your device', items: ['Up to three folders on your device', 'View photos, video, PDFs and text', 'Create and edit text, and choose its encoding', 'Move, copy, rename, the trash and the history', 'Lock the app with Face ID or your passcode'] },
+		premium: { name: 'Premium', price: '$6.99', note: 'one-time', tagline: 'Everything in Free, and further', items: ['No limit on folders', 'Network folders (Google Drive, OneDrive, Dropbox, SMB)', 'Make and unpack ZIPs, with a password too', 'Favourites and shortcuts'] },
+		compare: {
+			title: 'Free and Premium, side by side',
+			yes: 'Included',
+			no: 'Not included',
+			rows: [
+				{ label: 'Folders on your device', free: 'Up to 3', premium: 'No limit' },
+				{ label: 'Lensfile’s own folder', free: true, premium: true },
+				{ label: 'Google Drive, OneDrive, Dropbox, SMB (NAS)', free: false, premium: true },
+				{ label: 'View photos, video, PDFs and text', free: true, premium: true },
+				{ label: 'Create, edit and re-encode text', free: true, premium: true },
+				{ label: 'Move, copy, rename, trash and history', free: true, premium: true },
+				{ label: 'Make and unpack ZIPs', free: false, premium: true },
+				{ label: 'Password-protected ZIPs', free: false, premium: true },
+				{ label: 'Favourites and shortcuts', free: false, premium: true },
+				{ label: 'Lock with Face ID or passcode', free: true, premium: true },
+			],
+		},
+		cta: 'Download it free',
 	},
 	spec: {
 		title: 'Everything it does',
@@ -75,15 +121,8 @@ export const en: Dict = {
 			{ title: 'Opening and looking', items: ['Images, video, PDFs and text, shown in the app; swipe for the next one', 'Word, PowerPoint, Keynote and others, shown with the iOS preview', 'Double-tap an image to zoom; double-tap a video to jump 10 seconds either way', 'Full-screen video, and a choice of what happens at the end: stop, repeat, or go to the next', 'Focus mode, which clears everything but the file itself'] },
 			{ title: 'Text', items: ['Create a file or edit one where it is, with undo and redo', 'Find and replace, one at a time or all at once', 'Pretty-print and colour JSON and XML, without changing the file', 'Re-read in another text encoding when characters come out garbled, and choose the encoding to save in', 'Save as a PDF, with its own size, typeface, colour and wrapping'] },
 			{ title: 'Tidying', items: ['Drag a finger to select many at once', 'Pin what you use often to the top of the listing', 'Move, copy, rename — or pick up a stack and drop it on a folder', 'Bring in photos and files from your library or Files; the originals stay where they are', 'Put things back from the trash, and retry only the moves and copies that failed', { text: 'Make a ZIP, or unpack one — several at once', ...PRO }, { text: 'Make a password-protected ZIP, or unpack one', ...PRO }, { text: 'Gather the folders you use most in Favourites', ...PRO }, { text: 'Shortcuts that open a deep folder straight from the first screen', ...PRO }] },
-			{ title: 'Privacy and settings', items: ['Lock the app with Face ID or your passcode, and hide it in the app switcher', 'Light or dark, and a fixed screen orientation', 'Nothing about your files leaves the device, and nothing about how you use the app is collected'] },
+			{ title: 'Privacy and settings', items: ['Lock the app with Face ID or your passcode, and hide it in the app switcher', 'Light or dark, and a fixed screen orientation'] },
 		],
-	},
-	privacy: {
-		title: 'Nothing is collected',
-		body: 'Lensfile sends nothing about your files or how you use the app to the developer. There are no analytics tools and no advertising. What the app needs for its settings and listings stays on your device.',
-		moreBefore: 'See the ',
-		moreLink: 'privacy policy',
-		moreAfter: ' for the details.',
 	},
 	help: {
 		title: 'Help',

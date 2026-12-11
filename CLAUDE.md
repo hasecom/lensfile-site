@@ -29,6 +29,7 @@ scripts/prerender.js routes.ts の全ページを dist/{path}index.html に書�
 - **見た目**は `src/style.css`。部品の class 名を変えたら CSS も合わせる
 - **ページを足す**: `routes.ts` に足し、`App.tsx` の `PAGES` と `i18n/types.ts` の `meta` を足す
 - **画面の写真**は `public/assets/screens/{name}.webp`(iPhone の画面そのまま 1179×2556 を 720 幅に)。名前は `i18n/types.ts` の `ScreenName`
+- **注目の機能**(トップのタブの欄)を足すときは `i18n/ja.ts`・`en.ts` の `highlights.items` に1件足す(画面は1〜2枚、プレミアムなら `pro: true`)。部品は変えない。`/#hl-{id}` でそのタブを開いてリンクできる
 - **App Store のバッジ**は Apple の配布物そのまま(`public/assets/app-store-{ja,en}.svg`)。色や形を変えない
 - プライバシーポリシーとお問い合わせはこのサイトに置かず、it.hasethblog.com へリンクする(本文は CMS の固定ページ)
 - ヘルプの記事は haseth-api で持ち、CMS「アプリのヘルプ」か MCP(`*_app_help_*`)で直す。サイトのコードは変えない
