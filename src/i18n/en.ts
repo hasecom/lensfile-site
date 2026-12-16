@@ -13,9 +13,14 @@ export const en: Dict = {
 			title: 'Help — Lensfile',
 			description: 'How to use Lensfile: adding folders, working with files, viewing and editing text, settings, and buying Premium.',
 		},
+		releases: {
+			title: 'Release notes — Lensfile',
+			description: 'What is new and what was fixed in each version of Lensfile.',
+		},
 	},
 	common: {
 		help: 'Help',
+		releases: 'Release notes',
 		privacy: 'Privacy policy',
 		contact: 'Contact',
 		storeBadgeAlt: 'Download on the App Store',
@@ -134,5 +139,14 @@ export const en: Dict = {
 		failed: 'The help could not be loaded. Wait a moment, then open the page again.',
 		none: (q) => `Nothing matches “${q}”. Try other words, or contact us.`,
 		count: (n) => `${n} ${n === 1 ? 'article' : 'articles'}`,
+	},
+	releases: {
+		title: 'Release notes',
+		lead: 'What is new and what was fixed in each version of Lensfile.',
+		major: (major) => `Version ${major}`,
+		count: (n) => `${n} ${n === 1 ? 'release' : 'releases'}`,
+		date: (ymd) => new Date(`${ymd}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }),
+		failed: 'The release notes could not be loaded. Wait a moment, then open the page again.',
+		empty: 'No release notes yet.',
 	},
 };

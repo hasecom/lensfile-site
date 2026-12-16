@@ -1,7 +1,7 @@
 import type { Lang } from './site';
 
-/** ページの種類。トップとヘルプの2つを、日本語・英語で出す */
-export type PageKind = 'home' | 'help';
+/** ページの種類。トップ・ヘルプ・バージョンの記事を、日本語・英語で出す */
+export type PageKind = 'home' | 'help' | 'releases';
 
 export type Route = {
 	/** 書き出すパス(GitHub Pages では {path}index.html になる) */
@@ -19,6 +19,8 @@ export const routes: Route[] = [
 	{ path: '/en/', lang: 'en', page: 'home' },
 	{ path: '/help/', lang: 'ja', page: 'help' },
 	{ path: '/en/help/', lang: 'en', page: 'help' },
+	{ path: '/releases/', lang: 'ja', page: 'releases' },
+	{ path: '/en/releases/', lang: 'en', page: 'releases' },
 ];
 
 /** 末尾の / や index.html の違いは同じページとみなす。知らないパスは日本語のトップ */

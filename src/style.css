@@ -28,7 +28,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
 .wrap { width: min(var(--wide), 100% - 40px); margin-inline: auto; }
 
 /* 上の帯 */
-.bar { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; }
+/* 幅が足りなければ、リンクと言語の切り替えを次の行へ送る(文字の途中では折らない) */
+.bar-end, .bar-link, .lang a, .lang span { white-space: nowrap; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.05rem; }
 .brand img { width: 32px; height: 32px; border-radius: 8px; }
 .lang { display: flex; gap: 4px; font-size: .9rem; }
@@ -113,7 +115,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
 }
 
 /* 上の帯: ヘルプと言語 */
-.bar-end { display: flex; align-items: center; gap: 16px; }
+.bar-end { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .bar-link { font-size: .9rem; font-weight: 700; text-decoration: none; color: var(--ink); }
 .hero .bar-link { color: #fff; }
 .bar-link:hover { text-decoration: underline; }
@@ -350,6 +352,22 @@ footer nav a { color: var(--ink); }
 }
 .help-page footer { margin-top: 64px; }
 
+/* バージョン情報。系(1系・2系…)のアコーディオンの中に、版ごとのアコーディオン(.help-article と同じ形)を入れる */
+.releases { max-width: 820px; margin-top: 32px; }
+.rel-major { margin-bottom: 16px; scroll-margin-top: 24px; }
+.rel-major > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 4px; cursor: pointer; border-bottom: 2px solid var(--line); }
+.rel-major > summary::-webkit-details-marker { display: none; }
+.rel-major > summary h2 { margin: 0; font-size: 1.4rem; font-weight: 900; line-height: 1.4; }
+.rel-count { flex: 1; color: var(--muted); font-size: .9rem; }
+.rel-major[open] > summary > .chev { transform: rotate(-135deg) translate(-2px, -2px); }
+.rel-notes { padding-bottom: 16px; }
+.rel-note h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.rel-version { font-weight: 900; color: var(--blue); font-variant-numeric: tabular-nums; }
+.rel-title { font-weight: 700; }
+.rel-date { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.md-images { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.md-images img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); }
+
 @media (max-width: 760px) {
 	.help { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; }
 	.help-toc { position: static; }
@@ -357,4 +375,6 @@ footer nav a { color: var(--ink); }
 	.help-toc a { white-space: nowrap; background: var(--sheet); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
 	.help-article summary { padding: 14px 16px; }
 	.help-body { padding: 4px 16px 14px; }
+	.releases { margin-top: 20px; }
+	.rel-major > summary h2 { font-size: 1.2rem; }
 }

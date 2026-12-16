@@ -25,6 +25,18 @@ describe('parseMarkdown', () => {
 		expect(blocks[3]).toEqual({ type: 'paragraph', lines: [[{ type: 'text', text: '1行目' }], [{ type: 'text', text: '2行目' }]] });
 	});
 
+	it('画像だけの行は画像にする。http(s) 以外と文の中の画像は文字のまま', () => {
+		expect(parseMarkdown('![一覧](https://api.example.com/a.png)\n![](https://api.example.com/b.png)')).toEqual([
+			{ type: 'images', images: [{ src: 'https://api.example.com/a.png', alt: '一覧' }, { src: 'https://api.example.com/b.png', alt: '' }] },
+		]);
+		expect(parseMarkdown('![x](javascript:alert(1))')[0].type).toBe('paragraph');
+		expect(parseMarkdown('説明 ![x](https://example.com/a.png)')[0].type).toBe('paragraph');
+	});
+
+	it('見出しのすぐ下に続けて書いたものは、見出しと分ける', () => {
+		expect(parseMarkdown('## 新しく\n- a\n- b\n## 直したこと\n文').map((b) => b.type)).toEqual(['heading', 'ul', 'heading', 'paragraph']);
+	});
+
 	it('箇条書きと文が混ざったまとまりは段落にする', () => {
 		expect(parseMarkdown('説明\n- a')[0].type).toBe('paragraph');
 	});

@@ -6,7 +6,7 @@ const LANGS: Lang[] = ['ja', 'en'];
 
 type Props = { page: PageKind };
 
-/** 上の帯: ロゴ・ヘルプ・言語の切り替え。言語を替えても同じページの別の言語へ移る */
+/** 上の帯: ロゴ・ヘルプ・バージョン情報・言語の切り替え。言語を替えても同じページの別の言語へ移る */
 export const TopBar = ({ page }: Props) => {
 	const lang = useLang();
 	const t = useDict();
@@ -15,6 +15,7 @@ export const TopBar = ({ page }: Props) => {
 			<a className="brand" href={paths.home(lang)}><img src="/assets/icon-64.png" alt="" width="32" height="32" />Lensfile</a>
 			<div className="bar-end">
 				<a className="bar-link" href={paths.help(lang)} aria-current={page === 'help' ? 'page' : undefined}>{t.common.help}</a>
+				<a className="bar-link" href={paths.releases(lang)} aria-current={page === 'releases' ? 'page' : undefined}>{t.common.releases}</a>
 				<nav className="lang" aria-label="Language">
 					{LANGS.map((l) => (l === lang
 						? <span key={l} aria-current="true">{dicts[l].langName}</span>

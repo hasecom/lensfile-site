@@ -18,10 +18,11 @@ export const contactUrl = (lang: Lang) => `https://it.hasethblog.com/${lang}/con
 export const paths = {
 	home: (lang: Lang) => (lang === 'ja' ? '/' : '/en/'),
 	help: (lang: Lang) => (lang === 'ja' ? '/help/' : '/en/help/'),
+	releases: (lang: Lang) => (lang === 'ja' ? '/releases/' : '/en/releases/'),
 };
 
 /**
- * ヘルプを読む haseth-api。
+ * ヘルプとバージョンの記事を読む haseth-api。
  * 手元(localhost や LAN の IP)で開いたときは、同じホストで動かしているローカルの API(:8091)を読む
  */
 export const helpApiBase = (hostname: string) => {
