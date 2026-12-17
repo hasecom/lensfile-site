@@ -19,6 +19,7 @@ src/
   components/        どのページにも出るもの(上の帯・一番下・App Store のバッジ・アイコン)
   features/landing/  トップ(紹介)。LandingPage.tsx が欄の順番を決める
   features/help/     ヘルプ。haseth-api の公開 API を読む(api.ts)、本文の Markdown(markdown.ts)、検索(search.ts)
+  features/releases/ バージョン情報(/releases/)。haseth-api の公開 API を読み、系(メジャー)ごとにまとめる(group.ts)。本文の Markdown はヘルプと同じ部品
 public/              そのまま出すもの(CNAME・アイコン・画面の写真・App Store のバッジ)
 scripts/prerender.js routes.ts の全ページを dist/{path}index.html に書き出す
 ```
@@ -36,6 +37,10 @@ scripts/prerender.js routes.ts の全ページを dist/{path}index.html に書�
   - 公開 API: `GET https://api.hasethblog.com/api/public/app-help/lensfile?lang_code=ja|en`
   - 記事へのリンクは `/help/#{カテゴリ}--{記事}`
   - localhost・LAN の IP で開くと、同じホストの :8091(ローカルの haseth-api)を読む
+- バージョン情報の記事と画像も haseth-api で持ち、CMS「アプリのバージョン」で直す。サイトのコードは変えない
+  - 公開 API: `GET https://api.hasethblog.com/api/public/app-release-notes/lensfile?lang_code=ja|en`(新しい版から)
+  - 画像は `/api/public/app-release-notes/images/{uuid}`。本文には1行に `![説明](URL)` だけを書く
+  - 1系・2系…のアコーディオンに版を並べ、いちばん新しい版とその系だけを最初から開く。記事へのリンクは `/releases/#v{版}`
 
 ## コマンド
 

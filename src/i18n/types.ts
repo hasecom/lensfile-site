@@ -18,9 +18,11 @@ type Meta = { title: string; description: string };
 export type Dict = {
 	/** <html lang> とページの言語切り替えの表示 */
 	langName: string;
-	meta: { home: Meta; help: Meta };
+	meta: { home: Meta; help: Meta; releases: Meta };
 	common: {
 		help: string;
+		/** バージョンの記事へのリンク */
+		releases: string;
 		privacy: string;
 		contact: string;
 		storeBadgeAlt: string;
@@ -97,5 +99,16 @@ export type Dict = {
 		failed: string;
 		none: (query: string) => string;
 		count: (n: number) => string;
+	};
+	releases: {
+		title: string;
+		lead: string;
+		/** 系(メジャー)の見出し。1 → 「1系」 */
+		major: (major: number) => string;
+		count: (n: number) => string;
+		/** リリース日(YYYY-MM-DD)の出し方 */
+		date: (ymd: string) => string;
+		failed: string;
+		empty: string;
 	};
 };

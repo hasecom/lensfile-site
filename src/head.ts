@@ -7,8 +7,8 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 /** 同じ種類のページの、言語ごとの URL */
 const alternates = (route: Route) => routes.filter((r) => r.page === route.page);
 
-/** <body> の class(CSS の .help-page など) */
-export const bodyClass = (route: Route) => (route.page === 'help' ? 'help-page' : '');
+/** <body> の class(CSS の .help-page など)。バージョンの記事もヘルプと同じ紙の見た目 */
+export const bodyClass = (route: Route) => (route.page === 'home' ? '' : 'help-page');
 
 /**
  * ページごとの <head> の中身(タイトル・説明・正規 URL・言語の別版・OGP)。
@@ -29,9 +29,9 @@ export const headTags = (route: Route) => {
 		`<meta property="og:url" content="${url}">`,
 		`<meta property="og:image" content="${SITE_URL}/assets/icon-512.png">`,
 		'<meta name="twitter:card" content="summary">',
-		// トップは最初の画面の青、ヘルプは紙の色
+		// トップは最初の画面の青、ヘルプ・バージョンの記事は紙の色
 		`<meta name="theme-color" content="${route.page === 'home' ? '#3f5bd9' : '#f5f7fc'}">`,
-		...(route.page === 'help' ? ['<link rel="preconnect" href="https://api.hasethblog.com" crossorigin>'] : []),
+		...(route.page !== 'home' ? ['<link rel="preconnect" href="https://api.hasethblog.com" crossorigin>'] : []),
 	];
 	return tags.join('\n');
 };

@@ -13,9 +13,14 @@ export const ja: Dict = {
 			title: 'ヘルプ — Lensfile',
 			description: 'Lensfile の使い方。フォルダの追加、ファイルの操作、見る・テキストの編集、設定、購入について。',
 		},
+		releases: {
+			title: 'バージョン情報 — Lensfile',
+			description: 'Lensfile のバージョンごとの新しい機能と直したこと。',
+		},
 	},
 	common: {
 		help: 'ヘルプ',
+		releases: 'バージョン情報',
 		privacy: 'プライバシーポリシー',
 		contact: 'お問い合わせ',
 		storeBadgeAlt: 'App Store からダウンロード',
@@ -134,5 +139,14 @@ export const ja: Dict = {
 		failed: 'ヘルプを読み込めませんでした。少し待ってから、ページを開き直してください。',
 		none: (q) => `「${q}」に当たる記事はありません。言い方を変えて探すか、お問い合わせください。`,
 		count: (n) => `${n}件`,
+	},
+	releases: {
+		title: 'バージョン情報',
+		lead: 'Lensfile のバージョンごとに、新しくなったことと直したことをまとめています。',
+		major: (major) => `${major}系`,
+		count: (n) => `${n}件`,
+		date: (ymd) => { const [y, m, d] = ymd.split('-').map(Number); return `${y}年${m}月${d}日`; },
+		failed: 'バージョン情報を読み込めませんでした。少し待ってから、ページを開き直してください。',
+		empty: 'まだ記事はありません。',
 	},
 };
