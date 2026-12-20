@@ -90,6 +90,28 @@ export const en: Dict = {
 				body: 'Create a note or a settings file, or change one where it sits. A file whose characters come out garbled can be read again in the right text encoding.',
 				points: ['Create a file or edit one in place, with undo and redo', 'Re-read in another text encoding when characters come out garbled, and choose the encoding to save in', 'Find and replace, one at a time or all at once', 'Pretty-print and colour JSON and XML, without changing the file'],
 			},
+			{
+				id: 'controller',
+				tab: 'The controller',
+				screens: [{ screen: 'controller', alt: 'The controller: Find files, Search inside text, Remove location and shooting details, and Convert images in bulk' }],
+				title: 'Tools for the folder you are in, one tap away',
+				body: 'Inside a folder, tap the round button at the bottom right and the tools for that folder appear together. Finding things and tidying in bulk both start here.',
+				points: ['Find files: by name or extension, subfolders included', 'Search inside text: the words in notes, settings files and code', 'Photo tools (Premium): remove location and shooting details, and convert images in bulk', 'Press and hold the button, then slide up for search or left to import photos'],
+				note: 'The photo tools come with Premium. You can try them for free up to the point of choosing what to change.',
+			},
+			{
+				id: 'photo-tools',
+				tab: 'Photos in bulk',
+				pro: true,
+				screens: [
+					{ screen: 'bulk-exif', alt: 'Removing location and shooting details: choose the folder, then location only or all shooting details' },
+					{ screen: 'bulk-convert', alt: 'Converting images in bulk: choose the folder, the format (JPEG, PNG or HEIC), and whether to keep the originals' },
+				],
+				title: 'Strip locations, convert images — a folder at a time',
+				body: 'Remove where your photos were taken before you hand them over. Turn HEIC or RAW photos into JPEGs that open anywhere. Pick a folder, and there is no need to open them one by one.',
+				points: ['Remove the location only, or every shooting detail. With location only, the date and camera details stay', 'Convert to JPEG, PNG or HEIC, from RAW (CR2, NEF, ARW, DNG and more) too', 'Shooting details, location and file dates carry over, and the originals can be kept or moved to the trash', 'Works on the images directly in a folder, 100 at a time, or on up to 100 you pick'],
+				note: 'Images in subfolders are not included. Details can be removed from JPEG, HEIC, PNG and TIFF.',
+			},
 		],
 	},
 	plans: {

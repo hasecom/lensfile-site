@@ -1,7 +1,7 @@
 import type { IconName } from '@/components/Icon';
 
 /** 画面の写真(public/assets/screens/{name}.webp)。1179×2556 の iPhone の画面そのまま */
-export type ScreenName = 'folders' | 'grid' | 'viewer' | 'text' | 'zip' | 'zip-password' | 'unzip-password' | 'drive' | 'history' | 'premium';
+export type ScreenName = 'folders' | 'grid' | 'viewer' | 'text' | 'zip' | 'zip-password' | 'unzip-password' | 'drive' | 'history' | 'premium' | 'controller' | 'bulk-exif' | 'bulk-convert';
 
 /** 比べる表の1マス: true は使える、false は使えない、文字はそのまま出す(「3つまで」など) */
 export type PlanCell = boolean | string;
