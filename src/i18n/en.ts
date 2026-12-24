@@ -31,13 +31,8 @@ export const en: Dict = {
 		titleJoiner: ' ',
 		lead: 'Lensfile is an iPhone app for looking through the folders you choose, and putting them in order. Folders on your device and folders across a network — an SMB share, Google Drive, OneDrive — are handled in the same place.',
 		availability: 'For iPhone · Free',
-		pagerLabel: 'Lensfile screens',
-		pager: [
-			{ store: 3, caption: 'Window mode: watch a video while you read your notes' },
-			{ store: 4, caption: 'Write Markdown the way it looks' },
-			{ store: 5, caption: 'One tap on a widget, one new memo' },
-			{ store: 8, caption: 'Opens with Face ID, hidden in the app switcher' },
-		],
+		news: 'New in 2.0: window mode, Markdown editing and widgets',
+		sheet: { photo: 'trip', files: ['Trip plan.md', 'Quote.pdf', 'Photos.zip', 'Memo.md', 'Manual.pdf'] },
 	},
 	features: {
 		title: 'Look, tidy, keep, protect',

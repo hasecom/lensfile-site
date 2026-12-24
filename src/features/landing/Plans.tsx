@@ -10,7 +10,7 @@ const Cell = ({ value, yes, no }: { value: PlanCell; yes: string; no: string }) 
 	return <span className="cell-text">{value}</span>;
 };
 
-/** 無料とプレミアム(買い切り): 2枚の札で要点、下の表で1つずつ比べる */
+/** 無料とプレミアム(買い切り): 2枚の札で要点。1つずつ比べる表は、開いたときだけ出す */
 export const Plans = () => {
 	const t = useDict().plans;
 	return (
@@ -31,9 +31,9 @@ export const Plans = () => {
 				</article>
 			</div>
 
-			<div className="compare">
+			<details className="compare">
+				<summary>{t.compare.title}<span className="chev" aria-hidden="true" /></summary>
 				<table>
-					<caption>{t.compare.title}</caption>
 					<thead>
 						<tr><td /><th scope="col">{t.free.name}</th><th scope="col" className="is-premium">{t.premium.name}</th></tr>
 					</thead>
@@ -47,7 +47,7 @@ export const Plans = () => {
 						))}
 					</tbody>
 				</table>
-			</div>
+			</details>
 
 			<div className="plans-get">
 				<p>{t.cta}</p>

@@ -32,7 +32,9 @@ scripts/prerender.js routes.ts の全ページを dist/{path}index.html に書�
 - **写真**は2種類(`i18n/types.ts` の `Shot`)。部品は `features/landing/ShotImage.tsx`
   - App Store の画像: `public/assets/store/{ja,en}/0{n}.webp`(アプリのリポジトリ `store-screenshots/{ja,en}-6.1/` の 1179×2556 を 720 幅に)。枠・見出しごと描いてあるので枠に入れない。最初の画面の送り・「Lensfile 2.0」の欄はこれだけを使う。番号は `StoreShot`
   - 画面そのもの: `public/assets/screens/{name}.webp`(iPhone の画面そのまま 1179×2556 を 720 幅に)。iPhone の枠に入れて出す。名前は `ScreenName`
-- **注目の機能**(トップのタブの欄)を足すときは `i18n/ja.ts`・`en.ts` の `highlights.items` に1件足す(写真は1〜2枚、プレミアムなら `pro: true`)。部品は変えない。`/#hl-{id}` でそのタブを開いてリンクできる
+- **注目の機能**(トップの、スクロールに合わせて左の画面が入れ替わる欄)を足すときは `i18n/ja.ts`・`en.ts` の `highlights.items` に1件足す(写真は1〜2枚、プレミアムなら `pro: true`)。部品は変えない。`/#hl-{id}` でその機能へリンクできる
+- **最初の画面**の後ろのファイルの並びとレンズは `features/landing/ContactSheet.tsx`(絵は CSS の `.t-*`)。ファイル名は `hero.sheet`。動きを減らす設定では止める
+- 見出しの書体は Dela Gothic One(`--display`)、本文は Zen Kaku Gothic New。どちらも `index.html` で Google Fonts から読む
 - **App Store のバッジ**は Apple の配布物そのまま(`public/assets/app-store-{ja,en}.svg`)。色や形を変えない
 - プライバシーポリシーとお問い合わせはこのサイトに置かず、it.hasethblog.com へリンクする(本文は CMS の固定ページ)
 - ヘルプの記事は haseth-api で持ち、CMS「アプリのヘルプ」か MCP(`*_app_help_*`)で直す。サイトのコードは変えない

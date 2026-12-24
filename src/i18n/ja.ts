@@ -31,13 +31,8 @@ export const ja: Dict = {
 		titleJoiner: '',
 		lead: 'Lensfile は、あなたが選んだフォルダの中身を見て、整えるための iPhone アプリです。端末の中のフォルダも、SMB 共有や Google Drive、OneDrive といったネットワーク上のフォルダも、同じ画面で扱えます。',
 		availability: 'iPhone 用・無料',
-		pagerLabel: 'Lensfile の画面',
-		pager: [
-			{ store: 3, caption: 'ウィンドウモードで、動画を見ながらメモを読む' },
-			{ store: 4, caption: '整った見た目のまま Markdown を書く' },
-			{ store: 5, caption: 'ウィジェットから、ひと押しでメモ' },
-			{ store: 8, caption: 'Face ID で開き、切り替え画面では隠す' },
-		],
+		news: '2.0 の新機能：ウィンドウモード・Markdown の編集・ウィジェット',
+		sheet: { photo: '旅行', files: ['旅の計画.md', '見積書.pdf', '写真.zip', 'メモ.md', '取扱説明書.pdf'] },
 	},
 	features: {
 		title: '見る、整える、失わない、守る',
