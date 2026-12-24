@@ -1,7 +1,16 @@
 import type { IconName } from '@/components/Icon';
 
-/** 画面の写真(public/assets/screens/{name}.webp)。1179×2556 の iPhone の画面そのまま */
-export type ScreenName = 'folders' | 'grid' | 'viewer' | 'text' | 'zip' | 'zip-password' | 'unzip-password' | 'drive' | 'history' | 'premium' | 'controller' | 'bulk-exif' | 'bulk-convert';
+/** 画面の写真(public/assets/screens/{name}.webp)。1179×2556 の iPhone の画面そのまま。iPhone の枠に入れて出す */
+export type ScreenName = 'zip-password' | 'bulk-exif' | 'bulk-convert';
+
+/**
+ * App Store に出している画像の番号(public/assets/store/{言語}/0{n}.webp)。
+ * 見出し・背景・iPhone の枠ごと描いてあるので、枠に入れずにそのまま出す。言語ごとに別の画像
+ */
+export type StoreShot = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+
+/** 1枚の写真: 画面そのもの(screen)か、App Store の画像(store) */
+export type Shot = { screen: ScreenName } | { store: StoreShot };
 
 /** 比べる表の1マス: true は使える、false は使えない、文字はそのまま出す(「3つまで」など) */
 export type PlanCell = boolean | string;
@@ -37,8 +46,8 @@ export type Dict = {
 		lead: string;
 		availability: string;
 		pagerLabel: string;
-		/** iPhone の枠の中で送る画面と、その下に出す説明 */
-		pager: { screen: ScreenName; caption: string }[];
+		/** 1枚ずつ送る App Store の画像と、その下に出す説明 */
+		pager: { store: StoreShot; caption: string }[];
 	};
 	features: {
 		title: string;
@@ -58,7 +67,7 @@ export type Dict = {
 			tab: string;
 			/** プレミアムの機能なら印を付ける */
 			pro?: boolean;
-			screens: { screen: ScreenName; alt: string }[];
+			screens: (Shot & { alt: string })[];
 			title: string;
 			body: string;
 			points: string[];
@@ -69,7 +78,7 @@ export type Dict = {
 	gallery: {
 		title: string;
 		lead: string;
-		screens: { screen: ScreenName; caption: string }[];
+		screens: { store: StoreShot; caption: string }[];
 	};
 	plans: {
 		title: string;

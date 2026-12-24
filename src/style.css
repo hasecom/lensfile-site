@@ -71,7 +71,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
 .store { display: inline-block; border-radius: 10px; }
 .store img { display: block; height: 52px; width: auto; }
 
-/* 右の絵: iPhone の枠に実際の画面を入れて、アプリで横にスワイプしたときのように1枚ずつ送る。角にアプリのアイコンを重ねる */
+/* 右の絵: App Store の画像を、アプリで横にスワイプしたときのように1枚ずつ送る。角にアプリのアイコンを重ねる */
 .hero-visual { position: relative; justify-self: center; width: min(280px, 70vw); }
 .pager { margin: 0; }
 /* iPhone の枠。画面写真(1179×2556)の周りを、角の丸い黒い縁とダイナミックアイランドで囲む */
@@ -89,6 +89,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sky); outline-o
 	content: ""; position: absolute; right: -1%; top: 24%; width: 1.2%; height: 10%;
 	border-radius: 0 3px 3px 0; background: #2a2e37;
 }
+/* App Store の画像。背景と iPhone の枠ごと描いてあるので、角を丸めて影を付けるだけ */
+.shot { position: relative; overflow: hidden; border-radius: 7% / 3.2%; background: #3d55e0; box-shadow: 0 30px 60px rgba(14, 22, 80, .35); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 1179 / 2556; }
 .phone img, .cards { display: block; width: 100%; height: auto; aspect-ratio: 1179 / 2556; border-radius: 11.8% / 5.45%; background: #f2f2f7; }
 .cards { list-style: none; margin: 0; padding: 0; position: relative; overflow: hidden; }
 .card {
@@ -135,6 +138,7 @@ main section { padding: 88px 0 0; }
 .gallery::-webkit-scrollbar { display: none; }
 .gallery li { flex: 0 0 210px; scroll-snap-align: start; }
 .gallery figure { margin: 0; }
+.gallery .shot { box-shadow: 0 18px 36px rgba(27, 33, 64, .2); }
 .gallery .phone { box-shadow: inset 0 0 0 1.5px #5a606e, inset 0 0 0 4px #0c0d10, 0 18px 36px rgba(27, 33, 64, .2); }
 .gallery figcaption { margin-top: 16px; font-size: .9rem; line-height: 1.6; color: var(--muted); }
 
@@ -166,9 +170,10 @@ main section { padding: 88px 0 0; }
 }
 .hl-panel.is-current { visibility: visible; opacity: 1; }
 .hl-phones { display: flex; justify-content: center; align-items: flex-start; gap: 20px; }
+.hl-phones .shot { flex: 0 1 220px; box-shadow: 0 24px 48px rgba(27, 33, 64, .22); }
 .hl-phones .phone { flex: 0 1 200px; box-shadow: inset 0 0 0 1.5px #5a606e, inset 0 0 0 4px #0c0d10, 0 24px 48px rgba(27, 33, 64, .22); }
 /* 2枚のときは、2枚目を少し下げて並べる */
-.hl-phones .phone:nth-child(2) { margin-top: 48px; }
+.hl-phones > :nth-child(2) { margin-top: 48px; }
 .hl-body { max-width: 34em; }
 .hl-body .pro { margin: 0 0 10px; }
 .hl-body h3 { word-break: auto-phrase; margin: 0; font-size: clamp(1.3rem, 2.6vw, 1.6rem); line-height: 1.45; font-weight: 900; }
@@ -187,7 +192,8 @@ main section { padding: 88px 0 0; }
 @media (max-width: 760px) {
 	.hl-panel { grid-template-columns: 1fr; gap: 28px; padding: 32px 22px 24px; background: radial-gradient(circle at 50% 0%, rgba(91, 134, 255, .16), transparent 60%), var(--sheet); align-items: start; }
 	.hl-phones .phone { flex-basis: 170px; }
-	.hl-phones .phone:nth-child(2) { margin-top: 32px; }
+	.hl-phones .shot { flex-basis: 200px; }
+	.hl-phones > :nth-child(2) { margin-top: 32px; }
 }
 
 /* 無料と有料: 2枚の札。プレミアムは最初の画面と同じ青で目立たせる */

@@ -1,5 +1,5 @@
-import { useDict } from '@/i18n';
-import { SCREEN_SIZE, screenSrc } from './screens';
+import { useDict, useLang } from '@/i18n';
+import { SCREEN_SIZE, storeSrc } from './screens';
 import { useFadingCaption, usePager } from './usePager';
 
 /** 1枚の状態。CSS(.card.is-*)で、右から入って左へ抜ける横スワイプの動きにする */
@@ -9,20 +9,21 @@ const cardClass = (i: number, current: number, previous: number) => {
 	return 'card is-waiting';
 };
 
-/** 最初の画面の右: iPhone の枠の中で、実際の画面をアプリで横にスワイプしたときのように1枚ずつ送る */
+/** 最初の画面の右: App Store の画像を、アプリで横にスワイプしたときのように1枚ずつ送る(画像に iPhone の枠が描いてあるので枠には入れない) */
 export const ScreenPager = () => {
 	const t = useDict();
+	const lang = useLang();
 	const slides = t.hero.pager;
 	const { current, previous } = usePager(slides.length);
 	const caption = useFadingCaption(slides[current].caption);
 
 	return (
 		<figure className="pager" aria-label={t.hero.pagerLabel}>
-			<div className="phone">
+			<div className="shot">
 				<ol className="cards">
 					{slides.map((s, i) => (
-						<li key={s.screen} className={cardClass(i, current, previous)} aria-hidden={i !== current}>
-							<img src={screenSrc(s.screen)} alt={s.caption} {...SCREEN_SIZE} loading={i === 0 ? undefined : 'lazy'} />
+						<li key={s.store} className={cardClass(i, current, previous)} aria-hidden={i !== current}>
+							<img src={storeSrc(lang, s.store)} alt={s.caption} {...SCREEN_SIZE} loading={i === 0 ? undefined : 'lazy'} />
 						</li>
 					))}
 				</ol>

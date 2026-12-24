@@ -1,8 +1,8 @@
 import { useDict } from '@/i18n';
 import { SectionHead } from './SectionHead';
-import { SCREEN_SIZE, screenSrc } from './screens';
+import { ShotImage } from './ShotImage';
 
-/** 実際の画面: iPhone の枠に入れて横に並べ、指で送って見る */
+/** App Store の画像: 横に並べて、指で送って見る(1枚目と2枚目で1台の iPhone になる) */
 export const Gallery = () => {
 	const t = useDict().gallery;
 	return (
@@ -10,9 +10,9 @@ export const Gallery = () => {
 			<SectionHead id="screens" title={t.title}>{t.lead}</SectionHead>
 			<ol className="gallery">
 				{t.screens.map((s) => (
-					<li key={s.screen}>
+					<li key={s.store}>
 						<figure>
-							<div className="phone"><img src={screenSrc(s.screen)} alt="" {...SCREEN_SIZE} loading="lazy" /></div>
+							<ShotImage shot={s} alt="" />
 							<figcaption>{s.caption}</figcaption>
 						</figure>
 					</li>

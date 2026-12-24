@@ -29,8 +29,10 @@ scripts/prerender.js routes.ts の全ページを dist/{path}index.html に書�
 - **文言**は `src/i18n/ja.ts` と `en.ts` の両方を直す(型が同じなので、片方だけだと型チェックで落ちる)。部品に文言を直接書かない
 - **見た目**は `src/style.css`。部品の class 名を変えたら CSS も合わせる
 - **ページを足す**: `routes.ts` に足し、`App.tsx` の `PAGES` と `i18n/types.ts` の `meta` を足す
-- **画面の写真**は `public/assets/screens/{name}.webp`(iPhone の画面そのまま 1179×2556 を 720 幅に)。名前は `i18n/types.ts` の `ScreenName`
-- **注目の機能**(トップのタブの欄)を足すときは `i18n/ja.ts`・`en.ts` の `highlights.items` に1件足す(画面は1〜2枚、プレミアムなら `pro: true`)。部品は変えない。`/#hl-{id}` でそのタブを開いてリンクできる
+- **写真**は2種類(`i18n/types.ts` の `Shot`)。部品は `features/landing/ShotImage.tsx`
+  - App Store の画像: `public/assets/store/{ja,en}/0{n}.webp`(アプリのリポジトリ `store-screenshots/{ja,en}-6.1/` の 1179×2556 を 720 幅に)。枠・見出しごと描いてあるので枠に入れない。最初の画面の送り・「Lensfile 2.0」の欄はこれだけを使う。番号は `StoreShot`
+  - 画面そのもの: `public/assets/screens/{name}.webp`(iPhone の画面そのまま 1179×2556 を 720 幅に)。iPhone の枠に入れて出す。名前は `ScreenName`
+- **注目の機能**(トップのタブの欄)を足すときは `i18n/ja.ts`・`en.ts` の `highlights.items` に1件足す(写真は1〜2枚、プレミアムなら `pro: true`)。部品は変えない。`/#hl-{id}` でそのタブを開いてリンクできる
 - **App Store のバッジ**は Apple の配布物そのまま(`public/assets/app-store-{ja,en}.svg`)。色や形を変えない
 - プライバシーポリシーとお問い合わせはこのサイトに置かず、it.hasethblog.com へリンクする(本文は CMS の固定ページ)
 - ヘルプの記事は haseth-api で持ち、CMS「アプリのヘルプ」か MCP(`*_app_help_*`)で直す。サイトのコードは変えない

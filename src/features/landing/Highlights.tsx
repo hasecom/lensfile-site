@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useDict } from '@/i18n';
 import { SectionHead } from './SectionHead';
-import { SCREEN_SIZE, screenSrc } from './screens';
+import { ShotImage } from './ShotImage';
+import { shotKey } from './screens';
 
 /**
  * 注目の機能: タブで1つずつ切り替えて見せる。機能が増えても欄の長さは変わらない。
- * 足すときは i18n の highlights.items に1件足すだけ(画面の写真は public/assets/screens/)。
+ * 足すときは i18n の highlights.items に1件足すだけ(画面の写真は public/assets/screens/、App Store の画像は public/assets/store/)。
  * パネルはすべて HTML に書き出し(検索にも載る)、見えていないものは inert にして重ねておく
  */
 export const Highlights = () => {
@@ -56,7 +57,7 @@ export const Highlights = () => {
 					>
 						<div className="hl-phones">
 							{h.screens.map((s) => (
-								<div className="phone" key={s.screen}><img src={screenSrc(s.screen)} alt={s.alt} {...SCREEN_SIZE} loading="lazy" /></div>
+								<ShotImage key={shotKey(s)} shot={s} alt={s.alt} />
 							))}
 						</div>
 						<div className="hl-body">
