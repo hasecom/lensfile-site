@@ -11,9 +11,9 @@ export const LandingPage = () => (
 	<>
 		<Hero />
 		<main className="wrap">
+			<Highlights />
 			<Features />
 			<Gallery />
-			<Highlights />
 			<Plans />
 			<Spec />
 		</main>

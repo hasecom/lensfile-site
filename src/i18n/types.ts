@@ -45,9 +45,10 @@ export type Dict = {
 		titleJoiner: string;
 		lead: string;
 		availability: string;
-		pagerLabel: string;
-		/** 1枚ずつ送る App Store の画像と、その下に出す説明 */
-		pager: { store: StoreShot; caption: string }[];
+		/** 見出しの下の、2.0 の新しい機能への案内(注目の機能の欄へ飛ぶ) */
+		news: string;
+		/** 後ろに並べるファイルの名前。写真は「{photo}_001.jpg」、ほかは files をそのまま(拡張子は md・pdf・zip) */
+		sheet: { photo: string; files: string[] };
 	};
 	features: {
 		title: string;
