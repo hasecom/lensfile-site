@@ -65,7 +65,7 @@ export const fr: Dict = {
 			{
 				id: 'window',
 				tab: 'Mode fenêtre',
-				screens: [{ store: 3, alt: 'Mode fenêtre : une vidéo est lue dans une fenêtre ancrée en haut, pendant qu’une note Markdown est affichée en dessous' }],
+				screens: [{ screen: 'window-dock', alt: 'Mode fenêtre : une vidéo est lue dans une fenêtre ancrée en haut, pendant qu’une note Markdown est affichée en dessous' }],
 				title: 'Regardez une vidéo, lisez vos notes',
 				body: 'Activez le mode fenêtre dans les réglages : le fichier que vous touchez s’ouvre dans une petite fenêtre devant la liste, et non en plein écran. La liste et les fichiers derrière restent accessibles.',
 				points: ['Laissez-la flotter où vous voulez, ou ancrez-la en haut ou en bas (à gauche ou à droite en mode paysage), à côté de la liste', 'Ouvrez plusieurs fichiers dans des onglets et passez de l’un à l’autre d’un balayage. Faites glisser un onglet hors de la fenêtre pour l’ouvrir derrière', 'Les boutons rouge, jaune et vert la ferment, la réduisent en pastille ou l’ouvrent en plein écran', 'Sa position et sa taille sont mémorisées'],
@@ -75,7 +75,7 @@ export const fr: Dict = {
 				id: 'markdown',
 				tab: 'Markdown',
 				pro: true,
-				screens: [{ store: 4, alt: 'Édition Markdown : les titres et les cases à cocher sont mis en forme, avec une barre de saisie au-dessus du clavier' }],
+				screens: [{ screen: 'markdown-edit', alt: 'Édition Markdown : les titres et les cases à cocher sont mis en forme, avec une barre de saisie au-dessus du clavier' }],
 				title: 'Écrivez en Markdown, déjà mis en forme',
 				body: 'Modifiez un fichier Markdown tel qu’il apparaît dans l’aperçu. Les symboles restent masqués pendant que vous retouchez titres, tableaux et cases à cocher sur place.',
 				points: ['Trois affichages au choix en haut de l’écran : source, mise en forme et aperçu. Le fichier enregistré reste un simple .md', 'Touchez une case pour la cocher, et écrivez directement dans les cellules d’un tableau', 'Au-dessus du clavier, une barre ajoute d’un geste titres, listes, gras, liens, tableaux, etc.', 'Créez un tableau en choisissant ses lignes et ses colonnes, ou corrigez celui où se trouve le curseur'],
@@ -84,7 +84,10 @@ export const fr: Dict = {
 			{
 				id: 'widgets',
 				tab: 'Widgets',
-				screens: [{ store: 5, alt: 'Les widgets Lensfile sur l’écran d’accueil, et un mémo ouvert depuis le widget Memo' }],
+				screens: [
+					{ screen: 'widget-home', alt: 'Les widgets Lensfile sur l’écran d’accueil : le widget Memo et un widget Dossiers' },
+					{ screen: 'widget-memo', alt: 'Un nouveau mémo daté, ouvert depuis le widget Memo' },
+				],
 				title: 'Une idée ? Un geste, un mémo',
 				body: 'Placez les widgets Lensfile sur l’écran d’accueil et l’écran verrouillé. Touchez le widget Memo pour créer un mémo daté et commencer à écrire aussitôt.',
 				points: ['Chaque widget Memo a son dossier, son préfixe de nom, son format de date et son type de fichier (.txt ou .md)', 'Les widgets de dossiers et de raccourcis ouvrent directement un sous-dossier ou un fichier', 'Petit, moyen et grand format sur l’écran d’accueil, et aussi sur l’écran verrouillé', 'Quand l’app est verrouillée par Face ID, les widgets affichent seulement « Lensfile », jamais un nom'],

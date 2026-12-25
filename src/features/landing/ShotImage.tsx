@@ -7,7 +7,7 @@ export const ShotImage = ({ shot, alt, lazy = true }: { shot: Shot; alt: string;
 	const lang = useLang();
 	const loading = lazy ? 'lazy' : undefined;
 	if ('screen' in shot) {
-		return <div className="phone"><img src={screenSrc(shot.screen)} alt={alt} {...SCREEN_SIZE} loading={loading} /></div>;
+		return <div className="phone"><img src={screenSrc(lang, shot.screen)} alt={alt} {...SCREEN_SIZE} loading={loading} /></div>;
 	}
 	return <div className="shot"><img src={storeSrc(lang, shot.store)} alt={alt} {...SCREEN_SIZE} loading={loading} /></div>;
 };

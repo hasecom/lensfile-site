@@ -1,8 +1,11 @@
 import type { Lang } from '@/site';
-import type { ScreenName, Shot, StoreShot } from '@/i18n/types';
+import type { LocalizedScreenName, ScreenName, Shot, StoreShot } from '@/i18n/types';
 
-/** 画面の写真の場所。iPhone の画面そのまま(1179×2556)を 720 幅にしたもの */
-export const screenSrc = (name: ScreenName) => `/assets/screens/${name}.webp`;
+const LOCALIZED: readonly LocalizedScreenName[] = ['window-dock', 'markdown-edit', 'widget-home', 'widget-memo'];
+
+/** 画面の写真の場所。iPhone の画面そのまま(1179×2556)を 720 幅にしたもの。言語ごとに撮ったものはその言語の画面を出す(フランス語は英語の画面) */
+export const screenSrc = (lang: Lang, name: ScreenName) =>
+	(LOCALIZED as readonly string[]).includes(name) ? `/assets/screens/${lang === 'fr' ? 'en' : lang}/${name}.webp` : `/assets/screens/${name}.webp`;
 
 /** App Store の画像の場所。6.1 インチ用(1179×2556)を 720 幅にしたもの。日本語と英語で別、フランス語は英語の画像を使う */
 export const storeSrc = (lang: Lang, n: StoreShot) => `/assets/store/${lang === 'fr' ? 'en' : lang}/0${n}.webp`;
