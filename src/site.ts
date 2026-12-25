@@ -21,11 +21,14 @@ export const paths = {
 	releases: (lang: Lang) => (lang === 'ja' ? '/releases/' : '/en/releases/'),
 };
 
+/** 本番の haseth-api。ビルド時はここから読む */
+export const API_URL = 'https://api.hasethblog.com';
+
 /**
  * ヘルプとバージョンの記事を読む haseth-api。
  * 手元(localhost や LAN の IP)で開いたときは、同じホストで動かしているローカルの API(:8091)を読む
  */
 export const helpApiBase = (hostname: string) => {
 	const local = ['localhost', '127.0.0.1'].includes(hostname) || /^(192\.168|10)\./.test(hostname);
-	return local ? `http://${hostname}:8091` : 'https://api.hasethblog.com';
+	return local ? `http://${hostname}:8091` : API_URL;
 };

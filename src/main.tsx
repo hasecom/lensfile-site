@@ -4,11 +4,12 @@ import { App } from './App';
 import { findRoute } from './routes';
 import { bodyClass } from './head';
 import { dicts } from './i18n';
+import { readPageData } from './pageData';
 import './style.css';
 
 const route = findRoute(location.pathname);
 const container = document.getElementById('root')!;
-const app = <StrictMode><App route={route} /></StrictMode>;
+const app = <StrictMode><App route={route} data={readPageData()} /></StrictMode>;
 
 if (container.hasChildNodes()) {
 	// ビルドで書き出した HTML に、動き(画面送り・ヘルプの読み込みと検索)を付ける
