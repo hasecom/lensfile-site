@@ -12,5 +12,5 @@ export const fetchHelp = async (lang: Lang, apiBase: string, signal?: AbortSigna
 	return json.result.categories;
 };
 
-/** 記事へのリンク(#カテゴリ--記事)。サイト・CMS・MCP で同じ形を使う */
+/** 1記事1ページにする前の記事へのリンク(/help/#カテゴリ--記事)。CMS・MCP・今までに貼られたリンクはこの形なので、記事のページへ移す */
 export const articleAnchor = (categorySlug: string, articleSlug: string) => `${categorySlug}--${articleSlug}`;

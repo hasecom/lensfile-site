@@ -1,12 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDict, useLang } from '@/i18n';
 import { Icon } from '@/components/Icon';
 import { TopBar } from '@/components/TopBar';
 import { Footer } from '@/components/Footer';
-import { contactUrl } from '@/site';
+import { contactUrl, paths } from '@/site';
 import { articleAnchor } from './api';
-import { Markdown } from './MarkdownView';
-import { matches, matchingAnchors } from './search';
+import { excerpt, matches, matchingAnchors } from './search';
 import { useHelp } from './useHelp';
 import type { HelpCategory } from './types';
 
@@ -14,15 +13,9 @@ const Skeleton = () => (
 	<div className="skeleton" aria-hidden="true"><span /><span /><span /><span /></div>
 );
 
-type ListProps = {
-	categories: HelpCategory[];
-	query: string;
-	open: Set<string>;
-	onToggle: (anchor: string, open: boolean) => void;
-};
-
-/** カテゴリごとに記事を並べる。記事は押すと開く。検索に当たらない記事とカテゴリは隠す */
-const CategoryList = ({ categories, query, open, onToggle }: ListProps) => {
+/** カテゴリごとに、記事のページへのリンクを並べる。検索に当たらない記事とカテゴリは隠し、本文に当たった記事には抜き書きを添える */
+const CategoryList = ({ categories, query }: { categories: HelpCategory[]; query: string }) => {
+	const lang = useLang();
 	const t = useDict().help;
 	return (
 		<>
@@ -34,16 +27,19 @@ const CategoryList = ({ categories, query, open, onToggle }: ListProps) => {
 							<span className="help-cat-icon"><Icon name={c.icon ?? ''} /></span>
 							<div><h2 id={`h-${c.slug}`}>{c.name}</h2><p>{c.description ?? t.count(c.articles.length)}</p></div>
 						</header>
-						{c.articles.map((a) => {
-							const anchor = articleAnchor(c.slug, a.slug);
-							return (
-								<details className="help-article" id={anchor} key={a.slug} hidden={!matches(a, query)}
-									open={open.has(anchor)} onToggle={(e) => onToggle(anchor, e.currentTarget.open)}>
-									<summary><h3>{a.title}</h3><span className="chev" aria-hidden="true" /></summary>
-									<div className="help-body"><Markdown source={a.body} /></div>
-								</details>
-							);
-						})}
+						<ul className="help-links">
+							{c.articles.map((a) => {
+								const hit = excerpt(a, query);
+								return (
+									<li key={a.slug} hidden={!matches(a, query)}>
+										<a href={paths.article(lang, c.slug, a.slug)}>
+											<span className="help-link-text">{a.title}{hit && <span className="help-hit">{hit}</span>}</span>
+											<span className="chev" aria-hidden="true" />
+										</a>
+									</li>
+								);
+							})}
+						</ul>
 					</section>
 				);
 			})}
@@ -51,31 +47,24 @@ const CategoryList = ({ categories, query, open, onToggle }: ListProps) => {
 	);
 };
 
-/** ヘルプ。haseth-api の公開 API から、公開している記事を読んで並べる */
+/** ヘルプの一覧。haseth-api の公開 API から、公開している記事を読んで並べる。記事の中身は HelpArticlePage */
 export const HelpPage = () => {
 	const lang = useLang();
 	const t = useDict();
 	const [query, setQuery] = useState('');
-	const [open, setOpen] = useState<Set<string>>(new Set());
-	// 記事へのリンクで来たら、その記事を開いて見せる
-	const state = useHelp(lang, (anchor) => {
-		setOpen((s) => new Set(s).add(anchor));
-		requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView());
-	});
+	const state = useHelp(lang);
 	const categories = state.status === 'ready' ? state.categories : [];
 	const contact = <a href={contactUrl(lang)}>{t.common.contact}</a>;
 
-	// 打った言葉を含む記事だけを残し、当たった記事は開いておく
-	const search = (value: string) => {
-		setQuery(value);
-		if (value.trim()) setOpen(new Set(matchingAnchors(categories, value)));
-	};
-	const toggle = (anchor: string, isOpen: boolean) => setOpen((s) => {
-		if (s.has(anchor) === isOpen) return s;
-		const next = new Set(s);
-		if (isOpen) next.add(anchor); else next.delete(anchor);
-		return next;
-	});
+	// 前の形の記事へのリンク(#カテゴリ--記事)で来たら、記事のページへ移す
+	useEffect(() => {
+		if (state.status !== 'ready') return;
+		const hash = decodeURIComponent(location.hash.slice(1));
+		for (const c of state.categories) {
+			const article = c.articles.find((a) => articleAnchor(c.slug, a.slug) === hash);
+			if (article) location.replace(paths.article(lang, c.slug, article.slug));
+		}
+	}, [state, lang]);
 
 	const noHits = state.status === 'ready' && query.trim() !== '' && matchingAnchors(categories, query).length === 0;
 	const rootClass = `help${state.status === 'loading' ? ' is-loading' : ''}${state.status === 'failed' ? ' is-failed' : ''}`;
@@ -90,7 +79,7 @@ export const HelpPage = () => {
 					<label className="help-search"><span className="visually-hidden">{t.help.searchLabel}</span>
 						<Icon name="search" />
 						<input id="help-search" type="search" placeholder={t.help.searchPlaceholder} autoComplete="off"
-							value={query} onChange={(e) => search(e.target.value)} />
+							value={query} onChange={(e) => setQuery(e.target.value)} />
 					</label>
 				</div>
 				<div id="help" className={rootClass}>
@@ -105,7 +94,7 @@ export const HelpPage = () => {
 						<div id="help-list" className="help-list" aria-live="polite">
 							{state.status === 'loading' && <Skeleton />}
 							{state.status === 'failed' && <p className="help-failed">{t.help.failed} {contact}</p>}
-							{state.status === 'ready' && <CategoryList categories={categories} query={query} open={open} onToggle={toggle} />}
+							{state.status === 'ready' && <CategoryList categories={categories} query={query} />}
 						</div>
 						<p id="help-empty" className="help-empty" hidden={!noHits}>{noHits && <>{t.help.none(query.trim())} {contact}</>}</p>
 					</div>

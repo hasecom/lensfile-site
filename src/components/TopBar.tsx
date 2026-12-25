@@ -4,10 +4,14 @@ import type { PageKind } from '@/routes';
 
 const LANGS: Lang[] = ['ja', 'en'];
 
-type Props = { page: PageKind };
+type Props = {
+	page: PageKind;
+	/** 言語を替えたときの行き先。渡さなければ、同じ種類のページ */
+	langPath?: (lang: Lang) => string;
+};
 
 /** 上の帯: ロゴ・ヘルプ・バージョン情報・言語の切り替え。言語を替えても同じページの別の言語へ移る */
-export const TopBar = ({ page }: Props) => {
+export const TopBar = ({ page, langPath = paths[page] }: Props) => {
 	const lang = useLang();
 	const t = useDict();
 	return (
@@ -19,7 +23,7 @@ export const TopBar = ({ page }: Props) => {
 				<nav className="lang" aria-label="Language">
 					{LANGS.map((l) => (l === lang
 						? <span key={l} aria-current="true">{dicts[l].langName}</span>
-						: <a key={l} href={paths[page](l)} hrefLang={l}>{dicts[l].langName}</a>))}
+						: <a key={l} href={langPath(l)} hrefLang={l}>{dicts[l].langName}</a>))}
 				</nav>
 			</div>
 		</>

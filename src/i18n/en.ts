@@ -180,6 +180,10 @@ export const en: Dict = {
 		failed: 'The help could not be loaded. Wait a moment, then open the page again.',
 		none: (q) => `Nothing matches “${q}”. Try other words, or contact us.`,
 		count: (n) => `${n} ${n === 1 ? 'article' : 'articles'}`,
+		articleTitle: (title) => `${title} — Lensfile Help`,
+		crumbsLabel: 'Breadcrumb',
+		more: (category) => `More in ${category}`,
+		missing: 'This article could not be found. Look for it from “Help” above, or contact us.',
 	},
 	releases: {
 		title: 'Release notes',

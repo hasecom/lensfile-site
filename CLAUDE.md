@@ -9,9 +9,9 @@ Vite + React 19 + TypeScript。ビルド時に全ページを HTML に書き出�
 ```
 src/
   site.ts            URL・App Store の ID・ヘルプ API の場所(値はここだけで持つ)
-  routes.ts          全ページ(パス・言語・種類)。ビルドはここにあるものだけを書き出す
+  routes.ts          全ページ(パス・言語・種類)。ビルドは決まったページ(routes)とヘルプの記事ごとのページ(articleRoutes)を書き出す
   pageData.ts        ビルド時に読んだ記事を HTML に入れ、ブラウザで読み戻す
-  sitemap.ts         sitemap.xml(routes.ts の全ページ)
+  sitemap.ts         sitemap.xml(routes.ts のページとヘルプの記事)
   head.ts            ページごとの <head>(タイトル・説明・canonical・hreflang・OGP)
   App.tsx            ページの種類 → 部品
   main.tsx           ブラウザの入口(書き出した HTML に hydrate、dev では描く)
@@ -23,7 +23,7 @@ src/
   features/help/     ヘルプ。haseth-api の公開 API を読む(api.ts)、本文の Markdown(markdown.ts)、検索(search.ts)
   features/releases/ バージョン情報(/releases/)。haseth-api の公開 API を読み、系(メジャー)ごとにまとめる(group.ts)。本文の Markdown はヘルプと同じ部品
 public/              そのまま出すもの(CNAME・アイコン・画面の写真・App Store のバッジ)
-scripts/prerender.js routes.ts の全ページを dist/{path}index.html に書き出す
+scripts/prerender.js routes.ts のページとヘルプの記事ごとのページを dist/{path}index.html に書き出す
 ```
 
 ## 直すとき
@@ -41,7 +41,9 @@ scripts/prerender.js routes.ts の全ページを dist/{path}index.html に書�
 - プライバシーポリシーとお問い合わせはこのサイトに置かず、it.hasethblog.com へリンクする(本文は CMS の固定ページ)
 - ヘルプの記事は haseth-api で持ち、CMS「アプリのヘルプ」か MCP(`*_app_help_*`)で直す。サイトのコードは変えない
   - 公開 API: `GET https://api.hasethblog.com/api/public/app-help/lensfile?lang_code=ja|en`
-  - 記事へのリンクは `/help/#{カテゴリ}--{記事}`
+  - 1記事1ページ(`/help/{カテゴリ}/{記事}/`)。`/help/` は一覧と検索。前の形のリンク `/help/#{カテゴリ}--{記事}` は記事のページへ移す
+  - 公開したばかりでまだ書き出していない記事は、GitHub Pages が返す `404.html` からブラウザで API を読んで出す(次のビルドで HTML になる)
+  - カテゴリか記事の slug を変えると URL が変わる(前の URL からは移らない)
   - localhost・LAN の IP で開くと、同じホストの :8091(ローカルの haseth-api)を読む
 - ヘルプとバージョン情報の記事は、ビルド時に API から読んで HTML に入れる(検索エンジンと AI に本文を読ませるため)。ブラウザでも読み直すので、見る人には常に最新が出る。HTML の方は毎日の定期ビルドで追いつく(すぐ直したいときは Actions の Deploy を手で動かす)
   - API が読めないとビルドは止まる。手元の API で試すときは `LENSFILE_API_URL=http://localhost:8091 npm run build`

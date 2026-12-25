@@ -14,12 +14,12 @@ const InlineNodes = ({ nodes }: { nodes: Inline[] }) => (
 	</>
 );
 
-/** ヘルプ・バージョンの記事の本文。書式は markdown.ts で決める */
-export const Markdown = ({ source }: { source: string }) => (
+/** ヘルプ・バージョンの記事の本文。書式は markdown.ts で決める。heading は、置く場所の見出しの次の段 */
+export const Markdown = ({ source, heading: Heading = 'h4' }: { source: string; heading?: 'h2' | 'h4' }) => (
 	<>
 		{parseMarkdown(source).map((b, i) => {
 			switch (b.type) {
-				case 'heading': return <h4 key={i}><InlineNodes nodes={b.content} /></h4>;
+				case 'heading': return <Heading key={i}><InlineNodes nodes={b.content} /></Heading>;
 				case 'ul': return <ul key={i}>{b.items.map((item, j) => <li key={j}><InlineNodes nodes={item} /></li>)}</ul>;
 				case 'images': return <p key={i} className="md-images">{b.images.map((img, j) => <img key={j} src={img.src} alt={img.alt} loading="lazy" decoding="async" />)}</p>;
 				case 'ol': return <ol key={i}>{b.items.map((item, j) => <li key={j}><InlineNodes nodes={item} /></li>)}</ol>;

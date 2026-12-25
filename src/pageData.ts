@@ -1,9 +1,18 @@
 import { createContext } from 'react';
+import type { Lang } from './site';
 import type { HelpCategory } from './features/help/types';
 import type { ReleaseNote } from './features/releases/types';
 
-/** ビルド時に haseth-api から読み、HTML に入れておく記事。ない(開発サーバなど)ときはブラウザで読む */
-export type PageData = { help?: HelpCategory[]; notes?: ReleaseNote[] };
+/**
+ * ビルド時に haseth-api から読み、HTML に入れておく記事。ない(開発サーバなど)ときはブラウザで読む。
+ * help はそのページで出すものだけ(一覧は本文を空に、記事のページは自分のカテゴリだけにして、自分以外の本文を空に)
+ */
+export type PageData = {
+	help?: HelpCategory[];
+	notes?: ReleaseNote[];
+	/** 記事のページで、同じ記事がある言語 */
+	langs?: Lang[];
+};
 
 export const PageDataContext = createContext<PageData>({});
 

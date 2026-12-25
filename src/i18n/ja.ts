@@ -180,6 +180,10 @@ export const ja: Dict = {
 		failed: 'ヘルプを読み込めませんでした。少し待ってから、ページを開き直してください。',
 		none: (q) => `「${q}」に当たる記事はありません。言い方を変えて探すか、お問い合わせください。`,
 		count: (n) => `${n}件`,
+		articleTitle: (title) => `${title} — Lensfile ヘルプ`,
+		crumbsLabel: '現在の場所',
+		more: (category) => `「${category}」のほかの記事`,
+		missing: 'この記事は見つかりませんでした。上の「ヘルプ」から探すか、お問い合わせください。',
 	},
 	releases: {
 		title: 'バージョン情報',
