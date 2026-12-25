@@ -15,6 +15,12 @@ describe('search', () => {
 		expect(matches(categories[0].articles[1], 'zip')).toBe(false);
 	});
 
+	it('欧文のアクセント記号は区別せず、濁点は区別する', () => {
+		expect(matches(article('secret', 'Créer un dossier', ''), 'creer')).toBe(true);
+		expect(matches(article('secret', 'Creer', ''), 'créer')).toBe(true);
+		expect(matches(article('pdf', 'ガイド', ''), 'カイド')).toBe(false);
+	});
+
 	it('空の言葉はすべてに当たる', () => {
 		expect(matchingAnchors(categories, '  ')).toHaveLength(3);
 	});

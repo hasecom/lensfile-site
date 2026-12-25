@@ -1,24 +1,27 @@
 /** サイト全体で使う値。URL や ID はここだけで持つ */
 
-export type Lang = 'ja' | 'en';
+export type Lang = 'ja' | 'en' | 'fr';
 
 export const SITE_URL = 'https://lensfile.hasethblog.com';
 
 const APP_STORE_ID = 'id6837634060';
 
-/** 日本語は日本のストア、英語は国を付けず、見る人の国のストアを開く */
+/** 日本語は日本のストア、英語・フランス語は国を付けず、見る人の国のストアを開く */
 export const appStoreUrl = (lang: Lang) =>
 	lang === 'ja' ? `https://apps.apple.com/jp/app/${APP_STORE_ID}` : `https://apps.apple.com/app/${APP_STORE_ID}`;
 
-/** プライバシーポリシーとお問い合わせは it.hasethblog.com に置く(本文は CMS の固定ページ) */
-export const privacyUrl = (lang: Lang) => `https://it.hasethblog.com/${lang}/apps/lensfile/privacy`;
+/** プライバシーポリシーとお問い合わせは it.hasethblog.com に置く(本文は CMS の固定ページ)。プライバシーポリシーのフランス語版はないので英語版へ */
+export const privacyUrl = (lang: Lang) => `https://it.hasethblog.com/${lang === 'fr' ? 'en' : lang}/apps/lensfile/privacy`;
 export const contactUrl = (lang: Lang) => `https://it.hasethblog.com/${lang}/contact?topic=lensfile`;
+
+/** 日本語はルート、ほかの言語は /{言語}/ の下に置く */
+const base = (lang: Lang) => (lang === 'ja' ? '/' : `/${lang}/`);
 
 /** このサイトの中のパス */
 export const paths = {
-	home: (lang: Lang) => (lang === 'ja' ? '/' : '/en/'),
-	help: (lang: Lang) => (lang === 'ja' ? '/help/' : '/en/help/'),
-	releases: (lang: Lang) => (lang === 'ja' ? '/releases/' : '/en/releases/'),
+	home: (lang: Lang) => base(lang),
+	help: (lang: Lang) => `${base(lang)}help/`,
+	releases: (lang: Lang) => `${base(lang)}releases/`,
 };
 
 /**

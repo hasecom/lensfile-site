@@ -2,7 +2,12 @@ import { dicts, useDict, useLang } from '@/i18n';
 import { paths, type Lang } from '@/site';
 import type { PageKind } from '@/routes';
 
-const LANGS: Lang[] = ['ja', 'en'];
+const LANGS: Lang[] = ['ja', 'en', 'fr'];
+
+/** 狭い画面では「JA」のように略して、帯を1段に収める。読み上げはいつも言語の名前 */
+const LangLabel = ({ lang }: { lang: Lang }) => (
+	<><span className="lang-name">{dicts[lang].langName}</span><abbr className="lang-code" aria-hidden="true">{lang.toUpperCase()}</abbr></>
+);
 
 type Props = { page: PageKind };
 
@@ -18,8 +23,8 @@ export const TopBar = ({ page }: Props) => {
 				<a className="bar-link" href={paths.releases(lang)} aria-current={page === 'releases' ? 'page' : undefined}>{t.common.releases}</a>
 				<nav className="lang" aria-label="Language">
 					{LANGS.map((l) => (l === lang
-						? <span key={l} aria-current="true">{dicts[l].langName}</span>
-						: <a key={l} href={paths[page](l)} hrefLang={l}>{dicts[l].langName}</a>))}
+						? <span key={l} className="lang-item" aria-current="true"><LangLabel lang={l} /></span>
+						: <a key={l} href={paths[page](l)} className="lang-item" hrefLang={l}><LangLabel lang={l} /></a>))}
 				</nav>
 			</div>
 		</>

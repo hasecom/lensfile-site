@@ -1,10 +1,13 @@
 import { articleAnchor } from './api';
 import type { HelpArticle, HelpCategory } from './types';
 
-/** 打った言葉がタイトルか本文に入っているか(大文字・小文字は区別しない) */
+/** 大文字・小文字と、欧文のアクセント記号(é と e)の違いをならす。濁点は別の字なので残す */
+const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').toLowerCase();
+
+/** 打った言葉がタイトルか本文に入っているか(大文字・小文字とアクセント記号は区別しない) */
 export const matches = (article: HelpArticle, query: string) => {
-	const q = query.trim().toLowerCase();
-	return !q || `${article.title}\n${article.body}`.toLowerCase().includes(q);
+	const q = fold(query.trim());
+	return !q || fold(`${article.title}\n${article.body}`).includes(q);
 };
 
 /** 当たった記事のリンク名(#カテゴリ--記事)の一覧 */
