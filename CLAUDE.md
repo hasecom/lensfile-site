@@ -33,7 +33,9 @@ scripts/prerender.js routes.ts のページとヘルプの記事ごとのペー�
 - **ページを足す**: `routes.ts` に足し、`App.tsx` の `PAGES` と `i18n/types.ts` の `meta` を足す
 - **写真**は2種類(`i18n/types.ts` の `Shot`)。部品は `features/landing/ShotImage.tsx`
   - App Store の画像: `public/assets/store/{ja,en}/0{n}.webp`(アプリのリポジトリ `store-screenshots/{ja,en}-6.1/` の 1179×2556 を 720 幅に)。枠・見出しごと描いてあるので枠に入れない。最初の画面の送り・「Lensfile 2.0」の欄はこれだけを使う。番号は `StoreShot`
-  - 画面そのもの: `public/assets/screens/{name}.webp`(iPhone の画面そのまま 1179×2556 を 720 幅に)。iPhone の枠に入れて出す。名前は `ScreenName`
+  - 画面そのもの: `public/assets/screens/{name}.webp`(iPhone の画面そのまま 1179×2556 を 720 幅に)。iPhone の枠に入れて出す(背景は描かない)。名前は `ScreenName`
+    - 言語ごとに撮ったものは `public/assets/screens/{ja,en}/{name}.webp`(`LocalizedScreenName`)。素材はアプリの App Store 用の撮影(6.9 インチ 1320×2868。下を少し切って比を合わせる)
+    - 注目の機能の写真はこちら(青い背景の App Store の画像はページの地から浮くので使わない)
 - **注目の機能**(トップの、スクロールに合わせて左の画面が入れ替わる欄)を足すときは `i18n/ja.ts`・`en.ts` の `highlights.items` に1件足す(写真は1〜2枚、プレミアムなら `pro: true`)。部品は変えない。`/#hl-{id}` でその機能へリンクできる
 - **最初の画面**の後ろのファイルの並びとレンズは `features/landing/ContactSheet.tsx`(絵は CSS の `.t-*`)。ファイル名は `hero.sheet`。動きを減らす設定では止める
 - 見出しの書体は Dela Gothic One(`--display`)、本文は Zen Kaku Gothic New。どちらも `index.html` で Google Fonts から読む

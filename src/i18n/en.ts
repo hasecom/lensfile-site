@@ -65,7 +65,7 @@ export const en: Dict = {
 			{
 				id: 'window',
 				tab: 'Window mode',
-				screens: [{ store: 3, alt: 'Window mode: a video plays in a window docked at the top, while a Markdown note is read in the list below' }],
+				screens: [{ screen: 'window-dock', alt: 'Window mode: a video plays in a window docked at the top, while a Markdown note is read below' }],
 				title: 'Watch a video, read your notes',
 				body: 'Turn on window mode in Settings, and a file you tap opens in a small window in front of the list instead of full screen. The list and files behind it stay within reach.',
 				points: ['Let it float anywhere, or dock it to the top or bottom (left or right in landscape) beside the list', 'Open several files in tabs and swipe between them. Drag a tab out to open it in the viewer behind', 'Red, yellow and green buttons close it, shrink it to a dot, or open it full screen', 'Where it sits and how big it is are remembered'],
@@ -75,7 +75,7 @@ export const en: Dict = {
 				id: 'markdown',
 				tab: 'Markdown',
 				pro: true,
-				screens: [{ store: 4, alt: 'Editing Markdown: headings and checkboxes appear as they look, with an input bar above the keyboard' }],
+				screens: [{ screen: 'markdown-edit', alt: 'Editing Markdown: headings and checkboxes appear as they look, with an input bar above the keyboard' }],
 				title: 'Write Markdown the way it looks',
 				body: 'Edit a Markdown file the way it looks in the preview. The markers stay hidden while you change headings, tables and checkboxes right where they are.',
 				points: ['Switch between Source, Formatted and Preview at the top. What gets saved is still a plain .md file', 'Tap a checkbox to tick it, and type straight into table cells', 'An input bar above the keyboard adds headings, lists, bold, links, tables and more with a tap', 'Build a table by choosing its rows and columns, or read in the table under the cursor to fix it'],
@@ -84,7 +84,10 @@ export const en: Dict = {
 			{
 				id: 'widgets',
 				tab: 'Widgets',
-				screens: [{ store: 5, alt: 'Lensfile widgets on the Home Screen, and a memo opened from the Memo widget' }],
+				screens: [
+					{ screen: 'widget-home', alt: 'Lensfile widgets on the Home Screen: the Memo widget and a Folders widget' },
+					{ screen: 'widget-memo', alt: 'A new dated memo, opened from the Memo widget' },
+				],
 				title: 'Got a thought? One tap, one memo',
 				body: 'Put Lensfile widgets on the Home Screen and the Lock Screen. Tap the Memo widget to make a new, dated memo and start typing straight away.',
 				points: ['Each Memo widget has its own folder, name prefix, date format and file type (.txt or .md)', 'Folder and shortcut widgets open a deep folder or a file directly', 'Small, medium and large on the Home Screen, and on the Lock Screen too', 'While the app is locked with Face ID, widgets show only “Lensfile”, never a name'],

@@ -1,7 +1,13 @@
 import type { IconName } from '@/components/Icon';
 
-/** 画面の写真(public/assets/screens/{name}.webp)。1179×2556 の iPhone の画面そのまま。iPhone の枠に入れて出す */
-export type ScreenName = 'zip-password' | 'bulk-exif' | 'bulk-convert';
+/**
+ * 画面の写真。1179×2556 の iPhone の画面そのままを 720 幅に。iPhone の枠に入れて出す(背景は描かない)。
+ * 日本語だけのもの(public/assets/screens/{name}.webp)と、言語ごとにあるもの(public/assets/screens/{言語}/{name}.webp)がある
+ */
+export type ScreenName = 'zip-password' | 'bulk-exif' | 'bulk-convert' | LocalizedScreenName;
+
+/** 言語ごとに撮った画面(アプリのリポジトリの App Store 用の撮影 store-screenshots の素材から) */
+export type LocalizedScreenName = 'window-dock' | 'markdown-edit' | 'widget-home' | 'widget-memo';
 
 /**
  * App Store に出している画像の番号(public/assets/store/{言語}/0{n}.webp)。
