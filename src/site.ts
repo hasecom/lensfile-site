@@ -21,8 +21,13 @@ const base = (lang: Lang) => (lang === 'ja' ? '/' : `/${lang}/`);
 export const paths = {
 	home: (lang: Lang) => base(lang),
 	help: (lang: Lang) => `${base(lang)}help/`,
+	/** ヘルプの1記事 */
+	article: (lang: Lang, category: string, article: string) => `${paths.help(lang)}${category}/${article}/`,
 	releases: (lang: Lang) => `${base(lang)}releases/`,
 };
+
+/** 本番の haseth-api。ビルド時はここから読む */
+export const API_URL = 'https://api.hasethblog.com';
 
 /**
  * ヘルプとバージョンの記事を読む haseth-api。
@@ -30,5 +35,5 @@ export const paths = {
  */
 export const helpApiBase = (hostname: string) => {
 	const local = ['localhost', '127.0.0.1'].includes(hostname) || /^(192\.168|10)\./.test(hostname);
-	return local ? `http://${hostname}:8091` : 'https://api.hasethblog.com';
+	return local ? `http://${hostname}:8091` : API_URL;
 };

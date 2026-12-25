@@ -109,6 +109,14 @@ export type Dict = {
 		failed: string;
 		none: (query: string) => string;
 		count: (n: number) => string;
+		/** 記事のページの <title> */
+		articleTitle: (title: string) => string;
+		/** 記事のページの上の、ヘルプとカテゴリへ戻るリンクの読み上げ */
+		crumbsLabel: string;
+		/** 同じカテゴリのほかの記事の見出し */
+		more: (category: string) => string;
+		/** 記事が見つからないとき。後ろにお問い合わせへのリンクが付く */
+		missing: string;
 	};
 	releases: {
 		title: string;

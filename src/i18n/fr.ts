@@ -180,6 +180,10 @@ export const fr: Dict = {
 		failed: 'Impossible de charger l’aide. Patientez un instant, puis rouvrez la page.',
 		none: (q) => `Aucun résultat pour «\u00a0${q}\u00a0». Essayez d’autres mots ou contactez-nous.`,
 		count: (n) => `${n} ${n > 1 ? 'articles' : 'article'}`,
+		articleTitle: (title) => `${title} — Aide Lensfile`,
+		crumbsLabel: 'Fil d’Ariane',
+		more: (category) => `Autres articles\u00a0: ${category}`,
+		missing: 'Cet article est introuvable. Cherchez-le depuis «\u00a0Aide\u00a0» ci-dessus ou contactez-nous.',
 	},
 	releases: {
 		title: 'Notes de version',

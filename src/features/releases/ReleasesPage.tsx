@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { use, useState } from 'react';
 import { useDict, useLang } from '@/i18n';
 import { TopBar } from '@/components/TopBar';
 import { Footer } from '@/components/Footer';
 import { contactUrl } from '@/site';
+import { PageDataContext } from '@/pageData';
 import { Markdown } from '@/features/help/MarkdownView';
-import { initiallyOpen, majorAnchor, noteAnchor } from './group';
+import { groupByMajor, initiallyOpen, majorAnchor, noteAnchor } from './group';
 import { useReleaseNotes } from './useReleaseNotes';
 import type { MajorGroup } from './types';
 
@@ -58,14 +59,14 @@ const MajorList = ({ groups, open, onToggle }: ListProps) => {
 export const ReleasesPage = () => {
 	const lang = useLang();
 	const t = useDict();
-	const [open, setOpen] = useState<Set<string>>(new Set());
-	const state = useReleaseNotes(lang, (groups) => setOpen(initiallyOpen(groups, decodeURIComponent(location.hash.slice(1)))));
-	// 記事へのリンク(#v1.2)で来たら、開いて描いたあとでその記事まで送る
-	useEffect(() => {
-		if (state.status !== 'ready') return;
+	const initial = use(PageDataContext).notes;
+	const [open, setOpen] = useState<Set<string>>(() => initiallyOpen(groupByMajor(initial ?? []), ''));
+	// 記事へのリンク(#v1.2)で来たら、その記事を開いて、描いたあとでそこまで送る
+	const state = useReleaseNotes(lang, (groups) => {
 		const hash = decodeURIComponent(location.hash.slice(1));
-		if (hash) document.getElementById(hash)?.scrollIntoView();
-	}, [state.status]);
+		setOpen((s) => new Set([...s, ...initiallyOpen(groups, hash)]));
+		if (hash) requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView());
+	});
 	const toggle = (anchor: string, isOpen: boolean) => setOpen((s) => {
 		if (s.has(anchor) === isOpen) return s;
 		const next = new Set(s);

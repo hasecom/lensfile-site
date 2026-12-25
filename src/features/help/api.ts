@@ -1,9 +1,9 @@
-import { helpApiBase, type Lang } from '@/site';
+import type { Lang } from '@/site';
 import type { HelpCategory, HelpResponse } from './types';
 
 /** 公開している記事だけが返る。記事のないカテゴリは返らない */
-export const fetchHelp = async (lang: Lang, signal?: AbortSignal): Promise<HelpCategory[]> => {
-	const res = await fetch(`${helpApiBase(location.hostname)}/api/public/app-help/lensfile?lang_code=${lang}`, {
+export const fetchHelp = async (lang: Lang, apiBase: string, signal?: AbortSignal): Promise<HelpCategory[]> => {
+	const res = await fetch(`${apiBase}/api/public/app-help/lensfile?lang_code=${lang}`, {
 		headers: { Accept: 'application/json' },
 		signal,
 	});
@@ -12,5 +12,5 @@ export const fetchHelp = async (lang: Lang, signal?: AbortSignal): Promise<HelpC
 	return json.result.categories;
 };
 
-/** 記事へのリンク(#カテゴリ--記事)。サイト・CMS・MCP で同じ形を使う */
+/** 1記事1ページにする前の記事へのリンク(/help/#カテゴリ--記事)。CMS・MCP・今までに貼られたリンクはこの形なので、記事のページへ移す */
 export const articleAnchor = (categorySlug: string, articleSlug: string) => `${categorySlug}--${articleSlug}`;

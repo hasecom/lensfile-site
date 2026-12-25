@@ -9,10 +9,14 @@ const LangLabel = ({ lang }: { lang: Lang }) => (
 	<><span className="lang-name">{dicts[lang].langName}</span><abbr className="lang-code" aria-hidden="true">{lang.toUpperCase()}</abbr></>
 );
 
-type Props = { page: PageKind };
+type Props = {
+	page: PageKind;
+	/** 言語を替えたときの行き先。渡さなければ、同じ種類のページ */
+	langPath?: (lang: Lang) => string;
+};
 
 /** 上の帯: ロゴ・ヘルプ・バージョン情報・言語の切り替え。言語を替えても同じページの別の言語へ移る */
-export const TopBar = ({ page }: Props) => {
+export const TopBar = ({ page, langPath = paths[page] }: Props) => {
 	const lang = useLang();
 	const t = useDict();
 	return (
@@ -24,7 +28,7 @@ export const TopBar = ({ page }: Props) => {
 				<nav className="lang" aria-label="Language">
 					{LANGS.map((l) => (l === lang
 						? <span key={l} className="lang-item" aria-current="true"><LangLabel lang={l} /></span>
-						: <a key={l} href={paths[page](l)} className="lang-item" hrefLang={l}><LangLabel lang={l} /></a>))}
+						: <a key={l} href={langPath(l)} className="lang-item" hrefLang={l}><LangLabel lang={l} /></a>))}
 				</nav>
 			</div>
 		</>

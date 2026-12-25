@@ -450,6 +450,23 @@ footer nav a { color: var(--ink); }
 .help-body { padding: 4px 20px 16px; }
 .help-body p, .help-body ul, .help-body ol { margin: 12px 0 0; }
 .help-body h4 { margin: 18px 0 0; font-size: 1rem; }
+/* 記事のページへのリンクの並び(ヘルプの一覧と、記事の下の「ほかの記事」) */
+.help-links { list-style: none; margin: 0; padding: 0; }
+.help-links a { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 16px 20px; background: var(--sheet); border: 1px solid var(--line); border-radius: 14px; color: var(--ink); text-decoration: none; }
+.help-links a:hover { border-color: var(--blue); }
+.help-links .chev { transform: rotate(-45deg); }
+.help-link-text { flex: 1; min-width: 0; font-size: 1.02rem; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+.help-hit { display: block; color: var(--muted); font-size: .9rem; font-weight: 400; }
+/* 記事のページ */
+.help-doc { max-width: calc(var(--text) + 48px); margin-inline: auto; }
+.crumbs { padding-top: 32px; font-size: .9rem; }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 8px; list-style: none; margin: 0; padding: 0; }
+.crumbs li + li::before { content: "/"; margin-right: 8px; color: var(--muted); }
+.help-doc h1 { margin: 12px 0 0; font-size: clamp(1.6rem, 4.4vw, 2.2rem); font-weight: 900; line-height: 1.4; }
+.help-doc .help-body { padding: 8px 0 0; }
+.help-doc .help-body h2 { margin: 36px 0 0; font-size: 1.25rem; font-weight: 900; line-height: 1.5; }
+.help-more { margin-top: 56px; padding: 0; }
+.help-more h2 { margin: 0; font-size: 1.1rem; font-weight: 900; }
 .help-body code { background: var(--paper); border-radius: 4px; padding: 0 4px; }
 /* 開いたときに中身をそっと出す(押したことへの返事) */
 @media (prefers-reduced-motion: no-preference) {
@@ -489,6 +506,7 @@ footer nav a { color: var(--ink); }
 	.help-toc a { white-space: nowrap; background: var(--sheet); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
 	.help-article summary { padding: 14px 16px; }
 	.help-body { padding: 4px 16px 14px; }
+	.help-links a { padding: 14px 16px; }
 	.releases { margin-top: 20px; }
 	.rel-major > summary h2 { font-size: 1.2rem; }
 }
