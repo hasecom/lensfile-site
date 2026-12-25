@@ -28,7 +28,7 @@ type Meta = { title: string; description: string };
 
 /**
  * 言語ごとの文言。ページの部品は文言を持たず、ここから受け取る。
- * 文言を直すときは ja.ts と en.ts の両方を直す(型が同じなので、片方だけだとビルドが落ちる)
+ * 文言を直すときは ja.ts・en.ts・fr.ts をそろえて直す(型が同じなので、どれかだけだとビルドが落ちる)
  */
 export type Dict = {
 	/** <html lang> とページの言語切り替えの表示 */

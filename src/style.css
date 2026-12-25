@@ -37,14 +37,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 /* 上の帯 */
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; }
 /* 幅が足りなければ、リンクと言語の切り替えを次の行へ送る(文字の途中では折らない) */
-.bar-end, .bar-link, .lang a, .lang span { white-space: nowrap; }
+.bar-end, .bar-link, .lang-item { white-space: nowrap; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.05rem; }
 .brand img { width: 32px; height: 32px; border-radius: 8px; }
 .lang { display: flex; gap: 4px; font-size: .9rem; }
-.lang a, .lang span { padding: 4px 10px; border-radius: 999px; text-decoration: none; }
-.lang span { background: var(--ink); color: #fff; }
+.lang-item { padding: 4px 10px; border-radius: 999px; text-decoration: none; }
+.lang-item[aria-current] { background: var(--ink); color: #fff; }
 .lang a { color: var(--muted); }
 .lang a:hover { color: var(--ink); }
+.lang-code { display: none; }
+@media (max-width: 480px) {
+	.lang-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	.lang-code { display: inline; }
+	.lang-item { position: relative; padding: 4px 8px; }
+}
 
 
 /* ---- 最初の画面: フォルダのグリッドのようにファイルを並べ、その上をレンズが漂う。見出しは左の紙の上 ---- */
@@ -71,7 +77,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 /* 句の途中で折り返さない。1句ずつ行を変える */
 .hero h1 span { display: inline-block; }
 /* 英語は字の幅が広いので、句が1行に収まる大きさにする */
-.hero h1:lang(en) { font-size: clamp(2.1rem, 4.3vw, 3.6rem); }
+.hero h1:lang(en), .hero h1:lang(fr) { font-size: clamp(2.1rem, 4.3vw, 3.6rem); }
 .hero .lead { margin: 28px 0 0; max-width: 31em; font-size: 1.05rem; color: var(--muted); }
 /* App Store のバッジ(Apple の配布物をそのまま使う) */
 .get { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 32px; }

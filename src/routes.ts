@@ -1,7 +1,7 @@
 import type { HelpCategory } from './features/help/types';
 import { paths, type Lang } from './site';
 
-/** ページの種類。トップ・ヘルプ・バージョンの記事を、日本語・英語で出す */
+/** ページの種類。トップ・ヘルプ・バージョンの記事を、日本語・英語・フランス語で出す */
 export type PageKind = 'home' | 'help' | 'releases';
 
 export type Route = {
@@ -20,10 +20,13 @@ export type Route = {
 export const routes: Route[] = [
 	{ path: '/', lang: 'ja', page: 'home' },
 	{ path: '/en/', lang: 'en', page: 'home' },
+	{ path: '/fr/', lang: 'fr', page: 'home' },
 	{ path: '/help/', lang: 'ja', page: 'help' },
 	{ path: '/en/help/', lang: 'en', page: 'help' },
+	{ path: '/fr/help/', lang: 'fr', page: 'help' },
 	{ path: '/releases/', lang: 'ja', page: 'releases' },
 	{ path: '/en/releases/', lang: 'en', page: 'releases' },
+	{ path: '/fr/releases/', lang: 'fr', page: 'releases' },
 ];
 
 /** ヘルプの記事ごとのページ */
