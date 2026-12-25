@@ -1,9 +1,9 @@
-import { helpApiBase, type Lang } from '@/site';
+import type { Lang } from '@/site';
 import type { ReleaseNote, ReleaseNotesResponse } from './types';
 
 /** 公開している記事だけが、新しい版から返る */
-export const fetchReleaseNotes = async (lang: Lang, signal?: AbortSignal): Promise<ReleaseNote[]> => {
-	const res = await fetch(`${helpApiBase(location.hostname)}/api/public/app-release-notes/lensfile?lang_code=${lang}`, {
+export const fetchReleaseNotes = async (lang: Lang, apiBase: string, signal?: AbortSignal): Promise<ReleaseNote[]> => {
+	const res = await fetch(`${apiBase}/api/public/app-release-notes/lensfile?lang_code=${lang}`, {
 		headers: { Accept: 'application/json' },
 		signal,
 	});

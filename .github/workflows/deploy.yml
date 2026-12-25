@@ -7,6 +7,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # ヘルプとバージョン情報の記事はビルド時に HTML に入れるので、CMS で直した分を毎日取り込む(日本時間 4:17)
+  schedule:
+    - cron: '17 19 * * *'
 
 permissions:
   contents: read
