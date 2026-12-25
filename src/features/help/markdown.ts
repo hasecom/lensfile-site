@@ -32,6 +32,17 @@ export const parseInline = (src: string): Inline[] => {
 	return out;
 };
 
+const inlineText = (nodes: Inline[]) => nodes.map((n) => n.text).join('');
+
+/** 書式を外した本文。見出しと画像は除く(検索の結果に出す説明・ヘルプの検索の抜き書きに使う) */
+export const plainText = (src: string) => parseMarkdown(src).flatMap((b) => {
+	switch (b.type) {
+		case 'paragraph': return b.lines.map(inlineText);
+		case 'ul': case 'ol': return b.items.map(inlineText);
+		default: return [];
+	}
+}).join(' ');
+
 const BULLET = /^\s*[-*]\s+/;
 const IMAGE = /^\s*!\[([^\]]*)\]\((https?:\/\/[^\s)]+)\)\s*$/;
 const NUMBER = /^\s*\d+\.\s+/;

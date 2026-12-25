@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { matches, matchingAnchors } from './search';
+import { excerpt, matches, matchingAnchors } from './search';
 import type { HelpCategory } from './types';
 
 const article = (slug: string, title: string, body: string) => ({ slug, title, body, updated_at: null });
@@ -17,6 +17,12 @@ describe('search', () => {
 
 	it('空の言葉はすべてに当たる', () => {
 		expect(matchingAnchors(categories, '  ')).toHaveLength(3);
+	});
+
+	it('本文に当たったときだけ、まわりを抜き書きする', () => {
+		expect(excerpt(categories[1].articles[0], 'shift_jis')).toBe('Shift_JIS で読み直す');
+		expect(excerpt(categories[0].articles[0], 'zip')).toBeNull();
+		expect(excerpt(article('a', 'A', `${'あ'.repeat(40)}**ZIP**${'い'.repeat(80)}`), 'zip')).toBe(`…${'あ'.repeat(24)}ZIP${'い'.repeat(56)}…`);
 	});
 
 	it('当たった記事を #カテゴリ--記事 の名前で返す', () => {

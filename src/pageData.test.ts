@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { pageDataTag } from './pageData';
-import { routes } from './routes';
+import { articleRoutes, routes } from './routes';
 import { sitemapXml } from './sitemap';
 
 describe('pageDataTag', () => {
@@ -14,8 +14,10 @@ describe('pageDataTag', () => {
 });
 
 describe('sitemapXml', () => {
-	it('全ページの URL が入る', () => {
-		const xml = sitemapXml();
+	it('全ページの URL と、記事の更新日が入る', () => {
+		const help = [{ slug: 'files', name: 'F', description: null, icon: null, articles: [{ slug: 'zip', title: 'Z', body: '', updated_at: '2026-12-25T13:00:24+09:00' }] }];
+		const xml = sitemapXml([...routes, ...articleRoutes('ja', help)], new Map([['ja', { help }]]));
 		routes.forEach((r) => expect(xml).toContain(`<loc>https://lensfile.hasethblog.com${r.path}</loc>`));
+		expect(xml).toContain('<loc>https://lensfile.hasethblog.com/help/files/zip/</loc><lastmod>2026-12-25</lastmod>');
 	});
 });

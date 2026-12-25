@@ -18,6 +18,8 @@ export const contactUrl = (lang: Lang) => `https://it.hasethblog.com/${lang}/con
 export const paths = {
 	home: (lang: Lang) => (lang === 'ja' ? '/' : '/en/'),
 	help: (lang: Lang) => (lang === 'ja' ? '/help/' : '/en/help/'),
+	/** ヘルプの1記事 */
+	article: (lang: Lang, category: string, article: string) => `${paths.help(lang)}${category}/${article}/`,
 	releases: (lang: Lang) => (lang === 'ja' ? '/releases/' : '/en/releases/'),
 };
 
